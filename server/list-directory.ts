@@ -5,7 +5,7 @@ import { isInside, resolveBelow } from "./paths";
 
 const TIMEOUT_MS = 20_000;
 
-/** What VS Code leaves out of its Explorer by default. */
+/** Never listed: data of version control and of the operating system. */
 const EXCLUDED = new Set([".git", ".svn", ".hg", "CVS", ".DS_Store", "Thumbs.db"]);
 
 /** The part of `Dirent` and `Stats` that says what an entry is, without following links. */

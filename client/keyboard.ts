@@ -5,7 +5,7 @@ export type Command =
   | { type: "open" | "collapse" | "expand" | "rename" | "delete" | "cancel" | "find" }
   | { type: "cut" | "copy" | "paste" };
 
-/** The keys of VS Code's Explorer, except that Enter opens on every system. F2 renames. */
+/** The keys of the tree. Enter opens on every system and F2 renames. */
 export function commandFor({ key, command, shift }: KeyPress): Command | null {
   if (command) {
     switch (key.toLowerCase()) {

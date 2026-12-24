@@ -204,7 +204,7 @@ export function FilesPanel({ theme, layout, host, workspaceId, tab }: PluginWork
     setSelected(path);
   };
 
-  // Follow the file the user is looking at, as VS Code does.
+  // Follow the file the user is looking at.
   const activeFile = useWorkspaceLayout(workspaceId, visibleFile);
   useEffect(() => {
     if (!activeFile || !root) return;
@@ -536,7 +536,7 @@ export function FilesPanel({ theme, layout, host, workspaceId, tab }: PluginWork
     ];
   };
 
-  /** Paseo's own items in their order and groups, with those of VS Code added. */
+  /** Paseo's own items in their order and groups, with more added. */
   const menuItems = (entry: Entry): MenuItem[] => {
     // The menu acts on the whole selection when it was opened on part of it.
     const targets = selection.includes(entry.path)
@@ -732,7 +732,7 @@ export function FilesPanel({ theme, layout, host, workspaceId, tab }: PluginWork
     </Pressable>
   );
 
-  // New items go next to the selected one, as in VS Code.
+  // New items go next to the selected one.
   const current = entries.find((entry) => entry.path === cursor);
   const newItemFolder = !current
     ? ""

@@ -1,14 +1,16 @@
 {
   "id": "paseo-files-plus",
   "name": "Files+",
-  "description": "An extended file tree for the Explorer that shows everything in the project folder.",
+  "description": "A file tree that does more: find by name, see Git states, drag paths into chats, and open symlinks that lead outside the project.",
   "icon": "assets/icon.png",
-  "media": ["assets/files-plus.png"],
+  "media": ["assets/files-plus.png", "assets/menu.png"],
   "translations": {
     "ko": {
       "name": "Files+",
-      "description": "프로젝트 폴더의 모든 항목을 표시하는 탐색기용 확장 파일 트리입니다."
+      "description": "이름으로 찾기, Git 상태 표시, 채팅에 경로 끌어다 놓기는 물론 프로젝트 외부 symlink까지 열어 볼 수 있는 파일 트리입니다."
     }
   },
-  "requirements": { "paseo": ">=0.22.4" }
+  "requirements": {
+    "paseo": ">=0.22.4"
+  }
 }
