@@ -2,6 +2,7 @@
   "id": "paseo-files-plus",
   "name": "Files+",
   "description": "An extended file tree for the Explorer that shows everything in the project folder.",
+  "icon": "assets/icon.png",
   "media": ["assets/files-plus.png"],
   "translations": {
     "ko": {

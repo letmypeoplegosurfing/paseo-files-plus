@@ -1,5 +1,6 @@
 import type { PluginClientContext } from "@getpaseo/plugin/client";
 import { FilesPanel } from "./client/files-panel";
+import { Guide, guideMessages } from "./client/guide";
 import { messages } from "./client/messages";
 import { trackInputs } from "./client/web";
 
@@ -21,6 +22,12 @@ export default function contribute(client: PluginClientContext) {
       workspaceLayout.open({ panelId: "files" }, { placement: { type: "explorer" } });
       workspaceLayout.explorer.show();
     },
+  });
+  client.addSettingsScreen({
+    id: "guide",
+    title: guideMessages.message("guide"),
+    icon: "BookOpen",
+    Component: Guide,
   });
   return trackInputs();
 }

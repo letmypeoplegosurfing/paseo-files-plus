@@ -1,0 +1,101 @@
+{
+  "en": {
+    "guide": "Guide",
+    "find": "Find files",
+    "findHint": "Type part of a name. Several words narrow the search by path.",
+    "insert": "Insert a path",
+    "insertHint": "Drag an item into a chat or terminal, or choose Insert path in its menu.",
+    "move": "Move and copy",
+    "moveHint": "Drag items to another folder to move them. Hold Option (Alt) while dropping to copy.",
+    "remove": "Delete",
+    "removeHint": "Deleted items cannot be restored."
+  },
+  "ko": {
+    "guide": "사용 안내",
+    "find": "파일 찾기",
+    "findHint": "이름의 일부를 입력하세요. 단어를 여러 개 입력하면 경로까지 비교해 결과를 좁힙니다.",
+    "insert": "경로 넣기",
+    "insertHint": "항목을 채팅이나 터미널로 끌어다 놓거나, 항목의 메뉴에서 경로 넣기를 선택하세요.",
+    "move": "이동과 복사",
+    "moveHint": "항목을 다른 폴더로 끌어다 놓으면 이동합니다. Option(Alt) 키를 누른 채 놓으면 복사합니다.",
+    "remove": "삭제",
+    "removeHint": "삭제한 항목은 복구할 수 없습니다."
+  },
+  "ja": {
+    "guide": "使い方",
+    "find": "ファイルを探す",
+    "findHint": "名前の一部を入力します。複数の語を入力すると、パスでも絞り込めます。",
+    "insert": "パスを挿入",
+    "insertHint": "項目をチャットやターミナルにドラッグするか、メニューから「パスを挿入」を選びます。",
+    "move": "移動とコピー",
+    "moveHint": "項目を別のフォルダーにドラッグすると移動します。Option（Alt）を押しながらドロップするとコピーします。",
+    "remove": "削除",
+    "removeHint": "削除した項目は元に戻せません。"
+  },
+  "zh-CN": {
+    "guide": "使用指南",
+    "find": "查找文件",
+    "findHint": "输入名称的一部分。输入多个词可按路径缩小范围。",
+    "insert": "插入路径",
+    "insertHint": "将项目拖到聊天或终端中，或在其菜单中选择“插入路径”。",
+    "move": "移动和复制",
+    "moveHint": "将项目拖到其他文件夹即可移动。放下时按住 Option (Alt) 可复制。",
+    "remove": "删除",
+    "removeHint": "删除的项目无法恢复。"
+  },
+  "es": {
+    "guide": "Guía",
+    "find": "Buscar archivos",
+    "findHint": "Escribe parte del nombre. Con varias palabras, la búsqueda se limita por ruta.",
+    "insert": "Insertar una ruta",
+    "insertHint": "Arrastra un elemento a un chat o terminal, o elige Insertar ruta en su menú.",
+    "move": "Mover y copiar",
+    "moveHint": "Arrastra elementos a otra carpeta para moverlos. Mantén pulsada Opción (Alt) al soltarlos para copiarlos.",
+    "remove": "Eliminar",
+    "removeHint": "Los elementos eliminados no se pueden recuperar."
+  },
+  "fr": {
+    "guide": "Guide",
+    "find": "Rechercher des fichiers",
+    "findHint": "Saisissez une partie du nom. Plusieurs mots affinent la recherche selon le chemin.",
+    "insert": "Insérer un chemin",
+    "insertHint": "Faites glisser un élément dans un chat ou un terminal, ou choisissez Insérer le chemin dans son menu.",
+    "move": "Déplacer et copier",
+    "moveHint": "Faites glisser des éléments vers un autre dossier pour les déplacer. Maintenez Option (Alt) en les déposant pour les copier.",
+    "remove": "Supprimer",
+    "removeHint": "Les éléments supprimés ne peuvent pas être restaurés."
+  },
+  "pt-BR": {
+    "guide": "Guia",
+    "find": "Localizar arquivos",
+    "findHint": "Digite parte do nome. Várias palavras restringem a busca pelo caminho.",
+    "insert": "Inserir um caminho",
+    "insertHint": "Arraste um item para um chat ou terminal, ou escolha Inserir caminho no menu do item.",
+    "move": "Mover e copiar",
+    "moveHint": "Arraste itens para outra pasta para movê-los. Segure Option (Alt) ao soltar para copiar.",
+    "remove": "Excluir",
+    "removeHint": "Itens excluídos não podem ser recuperados."
+  },
+  "ru": {
+    "guide": "Руководство",
+    "find": "Поиск файлов",
+    "findHint": "Введите часть имени. Несколько слов сужают поиск по пути.",
+    "insert": "Вставка пути",
+    "insertHint": "Перетащите элемент в чат или терминал либо выберите «Вставить путь» в его меню.",
+    "move": "Перемещение и копирование",
+    "moveHint": "Перетащите элементы в другую папку, чтобы переместить их. Чтобы скопировать, отпускайте с нажатой клавишей Option (Alt).",
+    "remove": "Удаление",
+    "removeHint": "Удалённые элементы нельзя восстановить."
+  },
+  "ar": {
+    "guide": "الدليل",
+    "find": "البحث عن الملفات",
+    "findHint": "اكتب جزءًا من الاسم. كتابة عدة كلمات تضيّق البحث حسب المسار.",
+    "insert": "إدراج مسار",
+    "insertHint": "اسحب عنصرًا إلى محادثة أو طرفية، أو اختر «إدراج المسار» من قائمته.",
+    "move": "النقل والنسخ",
+    "moveHint": "اسحب العناصر إلى مجلد آخر لنقلها. اضغط مع الاستمرار على Option (Alt) عند الإفلات لنسخها.",
+    "remove": "الحذف",
+    "removeHint": "لا يمكن استعادة العناصر المحذوفة."
+  }
+}
