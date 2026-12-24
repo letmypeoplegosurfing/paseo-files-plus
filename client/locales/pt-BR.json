@@ -17,14 +17,17 @@
     "cut": "Recortar",
     "copy": "Copiar",
     "paste": "Colar",
-    "openInTerminal": "Abrir no terminal"
+    "openInTerminal": "Abrir no terminal",
+    "upload": "Enviar arquivos",
+    "findInFolder": "Buscar nesta pasta",
+    "downloadTo": "Baixar para uma pasta..."
   },
   "toolbar": {
     "refresh": "Atualizar arquivos",
-    "hideHiddenFiles": "Ocultar arquivos ocultos",
-    "showHiddenFiles": "Mostrar arquivos ocultos",
     "collapseAll": "Recolher todas as pastas",
-    "search": "Buscar por nome"
+    "search": "Buscar por nome",
+    "view": "Opções de exibição",
+    "searchContents": "Buscar nos arquivos"
   },
   "states": {
     "loading": "Carregando arquivos...",
@@ -49,7 +52,13 @@
     "linkMessage": "Somente o link \"{{name}}\" será excluído. O destino será mantido.",
     "externalMessage": "Este item está fora do projeto: {{path}}",
     "severalTitle": "Excluir {{total}} itens?",
-    "severalMessage": "{{total}} itens serão excluídos permanentemente. Dos links, só o link é excluído."
+    "severalMessage": "{{total}} itens serão excluídos permanentemente. Dos links, só o link é excluído.",
+    "trashMessage": "\"{{name}}\" será movido para a lixeira.",
+    "trashLinkMessage": "Somente o link \"{{name}}\" é movido para a lixeira. O destino é mantido.",
+    "severalTrashMessage": "{{total}} itens serão movidos para a lixeira. No caso de links, somente o link é movido.",
+    "trashConfirm": "Mover para a lixeira",
+    "noTrash": "Este disco não tem lixeira.",
+    "noTrashFor": "O disco destes itens não tem lixeira, e eles serão excluídos permanentemente: {{names}}"
   },
   "copied": {
     "path": "Caminho copiado",
@@ -61,5 +70,45 @@
     "confirm": "Mover",
     "projectFolder": "pasta do projeto",
     "several": "{{total}} itens"
+  },
+  "transfers": {
+    "uploading": "Enviando {{name}}",
+    "downloading": "Baixando {{name}}",
+    "stop": "Parar",
+    "failed": "Não foi possível salvar {{name}}.",
+    "savedAsZip": "{{name}} foi salvo como arquivo ZIP porque o Files+ não conseguiu colocar os arquivos separados ali.",
+    "toDownloads": "{{name}} vai para a pasta de downloads, porque os navegadores não conseguem salvar no local em que foi solto.",
+    "needsHelper": "{{name}} vai para a pasta de downloads. Para salvar os arquivos onde você os solta, instale esta versão do Files+ também no host deste computador.",
+    "saved": "{{name}} foi salvo",
+    "skipped": "Não foi possível salvar estes itens: {{names}}",
+    "onClipboard": "Agora você pode colar {{name}} em outros aplicativos",
+    "tooLargeForClipboard": "É grande demais para a área de transferência deste computador. Arraste para fora da janela."
+  },
+  "view": {
+    "hidden": "Arquivos ocultos",
+    "ignored": "Ignorados pelo Git",
+    "compact": "Pastas compactas",
+    "name": "Ordenar por nome",
+    "modified": "Ordenar por data",
+    "type": "Ordenar por tipo"
+  },
+  "search": {
+    "inFolder": "Em {{folder}}",
+    "everywhere": "Buscar em todo o projeto"
+  },
+  "undo": {
+    "create": "Desfazer criação",
+    "rename": "Desfazer renomeação",
+    "move": "Desfazer movimentação",
+    "copy": "Desfazer cópia",
+    "delete": "Desfazer exclusão",
+    "done": "Desfeito",
+    "nothing": "Não há nada para desfazer.",
+    "newer": "Outra coisa mudou nesse meio-tempo. Tente de novo.",
+    "missing": "Não é possível desfazer: \"{{name}}\" não está mais onde foi deixado.",
+    "changed": "\"{{name}}\" foi alterado depois e por isso foi mantido.",
+    "taken": "Não é possível devolver \"{{name}}\" porque outro item ocupa o lugar.",
+    "noFolder": "Não é possível devolver \"{{name}}\" porque a pasta não existe mais.",
+    "noTrash": "\"{{name}}\" foi mantido porque este disco não tem lixeira."
   }
 }

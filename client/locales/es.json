@@ -17,14 +17,17 @@
     "cut": "Cortar",
     "copy": "Copiar",
     "paste": "Pegar",
-    "openInTerminal": "Abrir en la terminal"
+    "openInTerminal": "Abrir en la terminal",
+    "upload": "Subir archivos",
+    "findInFolder": "Buscar en esta carpeta",
+    "downloadTo": "Descargar en una carpeta..."
   },
   "toolbar": {
     "refresh": "Actualizar archivos",
-    "hideHiddenFiles": "Ocultar archivos ocultos",
-    "showHiddenFiles": "Mostrar archivos ocultos",
     "collapseAll": "Contraer todas las carpetas",
-    "search": "Buscar por nombre"
+    "search": "Buscar por nombre",
+    "view": "Opciones de vista",
+    "searchContents": "Buscar en los archivos"
   },
   "states": {
     "loading": "Cargando archivos...",
@@ -49,7 +52,13 @@
     "linkMessage": "Solo se eliminará el enlace \"{{name}}\". Su destino se conserva.",
     "externalMessage": "Este elemento está fuera del proyecto: {{path}}",
     "severalTitle": "¿Eliminar {{total}} elementos?",
-    "severalMessage": "Se eliminarán {{total}} elementos de forma permanente. De los enlaces solo se elimina el enlace."
+    "severalMessage": "Se eliminarán {{total}} elementos de forma permanente. De los enlaces solo se elimina el enlace.",
+    "trashMessage": "\"{{name}}\" se moverá a la papelera.",
+    "trashLinkMessage": "Solo el enlace \"{{name}}\" se mueve a la papelera. Su destino se conserva.",
+    "severalTrashMessage": "{{total}} elementos se moverán a la papelera. De los enlaces, solo se mueve el enlace.",
+    "trashConfirm": "Mover a la papelera",
+    "noTrash": "Este disco no tiene papelera.",
+    "noTrashFor": "Estos elementos no tienen papelera en su disco y se eliminarán permanentemente: {{names}}"
   },
   "copied": {
     "path": "Ruta copiada",
@@ -61,5 +70,45 @@
     "confirm": "Mover",
     "projectFolder": "carpeta del proyecto",
     "several": "{{total}} elementos"
+  },
+  "transfers": {
+    "uploading": "Subiendo {{name}}",
+    "downloading": "Descargando {{name}}",
+    "stop": "Detener",
+    "failed": "No se pudo guardar {{name}}.",
+    "savedAsZip": "{{name}} se guardó como archivo ZIP porque Files+ no pudo colocar ahí los archivos por separado.",
+    "toDownloads": "{{name}} se guarda en la carpeta de descargas porque los navegadores no pueden guardarlo donde se soltó.",
+    "needsHelper": "{{name}} se guarda en la carpeta de descargas. Para guardar los archivos donde los sueltas, instala esta versión de Files+ también en el host de este ordenador.",
+    "saved": "Se guardó {{name}}",
+    "skipped": "No se pudieron guardar estos elementos: {{names}}",
+    "onClipboard": "Ya puedes pegar {{name}} en otras aplicaciones",
+    "tooLargeForClipboard": "Es demasiado grande para el portapapeles de este ordenador. Arrástralo fuera de la ventana."
+  },
+  "view": {
+    "hidden": "Archivos ocultos",
+    "ignored": "Ignorados por Git",
+    "compact": "Carpetas compactas",
+    "name": "Ordenar por nombre",
+    "modified": "Ordenar por fecha",
+    "type": "Ordenar por tipo"
+  },
+  "search": {
+    "inFolder": "En {{folder}}",
+    "everywhere": "Buscar en todo el proyecto"
+  },
+  "undo": {
+    "create": "Deshacer creación",
+    "rename": "Deshacer cambio de nombre",
+    "move": "Deshacer movimiento",
+    "copy": "Deshacer copia",
+    "delete": "Deshacer eliminación",
+    "done": "Deshecho",
+    "nothing": "No hay nada que deshacer.",
+    "newer": "Mientras tanto cambió otra cosa. Inténtalo de nuevo.",
+    "missing": "No se puede deshacer: \"{{name}}\" ya no está donde se dejó.",
+    "changed": "\"{{name}}\" cambió después, así que se conserva.",
+    "taken": "No se puede devolver \"{{name}}\" porque otro elemento ocupa su lugar.",
+    "noFolder": "No se puede devolver \"{{name}}\" porque su carpeta ya no existe.",
+    "noTrash": "\"{{name}}\" se conserva porque este disco no tiene papelera."
   }
 }

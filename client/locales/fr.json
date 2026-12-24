@@ -17,14 +17,17 @@
     "cut": "Couper",
     "copy": "Copier",
     "paste": "Coller",
-    "openInTerminal": "Ouvrir dans le terminal"
+    "openInTerminal": "Ouvrir dans le terminal",
+    "upload": "Importer des fichiers",
+    "findInFolder": "Rechercher dans ce dossier",
+    "downloadTo": "Télécharger dans un dossier..."
   },
   "toolbar": {
     "refresh": "Actualiser les fichiers",
-    "hideHiddenFiles": "Masquer les fichiers cachés",
-    "showHiddenFiles": "Afficher les fichiers cachés",
     "collapseAll": "Réduire tous les dossiers",
-    "search": "Rechercher par nom"
+    "search": "Rechercher par nom",
+    "view": "Options d’affichage",
+    "searchContents": "Rechercher dans les fichiers"
   },
   "states": {
     "loading": "Chargement des fichiers…",
@@ -49,7 +52,13 @@
     "linkMessage": "Seul le lien « {{name}} » sera supprimé. Sa cible est conservée.",
     "externalMessage": "Cet élément est en dehors du projet : {{path}}",
     "severalTitle": "Supprimer {{total}} éléments ?",
-    "severalMessage": "{{total}} éléments seront supprimés définitivement. Pour les liens, seul le lien est supprimé."
+    "severalMessage": "{{total}} éléments seront supprimés définitivement. Pour les liens, seul le lien est supprimé.",
+    "trashMessage": "« {{name}} » sera placé dans la corbeille.",
+    "trashLinkMessage": "Seul le lien « {{name}} » est placé dans la corbeille. Sa cible est conservée.",
+    "severalTrashMessage": "{{total}} éléments seront placés dans la corbeille. Pour les liens, seul le lien est déplacé.",
+    "trashConfirm": "Placer dans la corbeille",
+    "noTrash": "Ce disque n’a pas de corbeille.",
+    "noTrashFor": "Le disque de ces éléments n’a pas de corbeille, ils seront supprimés définitivement : {{names}}"
   },
   "copied": {
     "path": "Chemin copié",
@@ -61,5 +70,45 @@
     "confirm": "Déplacer",
     "projectFolder": "dossier du projet",
     "several": "{{total}} éléments"
+  },
+  "transfers": {
+    "uploading": "Envoi de {{name}}",
+    "downloading": "Téléchargement de {{name}}",
+    "stop": "Arrêter",
+    "failed": "Impossible d’enregistrer {{name}}.",
+    "savedAsZip": "{{name}} : enregistrement en fichier ZIP, car Files+ n’a pas pu y placer les fichiers séparément.",
+    "toDownloads": "{{name}} : enregistrement dans le dossier de téléchargements, car les navigateurs ne peuvent pas enregistrer à l’endroit du dépôt.",
+    "needsHelper": "{{name}} : enregistrement dans le dossier de téléchargements. Pour enregistrer à l’endroit du dépôt, installez aussi cette version de Files+ sur l’hôte de cet ordinateur.",
+    "saved": "{{name}} : enregistrement terminé",
+    "skipped": "Ces éléments n’ont pas pu être enregistrés : {{names}}",
+    "onClipboard": "Vous pouvez maintenant coller {{name}} dans d’autres applications",
+    "tooLargeForClipboard": "C’est trop volumineux pour le presse-papiers de cet ordinateur. Faites glisser hors de la fenêtre à la place."
+  },
+  "view": {
+    "hidden": "Fichiers masqués",
+    "ignored": "Ignorés par Git",
+    "compact": "Dossiers compacts",
+    "name": "Trier par nom",
+    "modified": "Trier par date",
+    "type": "Trier par type"
+  },
+  "search": {
+    "inFolder": "Dans {{folder}}",
+    "everywhere": "Rechercher dans tout le projet"
+  },
+  "undo": {
+    "create": "Annuler la création",
+    "rename": "Annuler le renommage",
+    "move": "Annuler le déplacement",
+    "copy": "Annuler la copie",
+    "delete": "Annuler la suppression",
+    "done": "Annulé",
+    "nothing": "Il n’y a rien à annuler.",
+    "newer": "Autre chose a changé entre-temps. Réessayez.",
+    "missing": "Annulation impossible : « {{name}} » n’est plus à sa place.",
+    "changed": "« {{name}} » a été modifié depuis et est donc conservé.",
+    "taken": "Impossible de remettre « {{name}} » : un autre élément occupe sa place.",
+    "noFolder": "Impossible de remettre « {{name}} » : son dossier n’existe plus.",
+    "noTrash": "« {{name}} » est conservé, car ce disque n’a pas de corbeille."
   }
 }

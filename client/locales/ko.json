@@ -17,14 +17,17 @@
     "cut": "잘라내기",
     "copy": "복사",
     "paste": "붙여넣기",
-    "openInTerminal": "터미널에서 열기"
+    "openInTerminal": "터미널에서 열기",
+    "upload": "파일 업로드",
+    "findInFolder": "이 폴더에서 내용 찾기",
+    "downloadTo": "폴더에 다운로드..."
   },
   "toolbar": {
     "refresh": "파일 새로고침",
-    "hideHiddenFiles": "숨겨진 파일 숨기기",
-    "showHiddenFiles": "숨겨진 파일 표시",
     "collapseAll": "모든 폴더 접기",
-    "search": "이름으로 찾기"
+    "search": "이름으로 찾기",
+    "view": "보기 옵션",
+    "searchContents": "파일 내용에서 찾기"
   },
   "states": {
     "loading": "파일 불러오는 중...",
@@ -49,7 +52,13 @@
     "linkMessage": "\"{{name}}\" 링크만 삭제되며 원본은 유지됩니다.",
     "externalMessage": "이 항목은 프로젝트 외부에 있습니다: {{path}}",
     "severalTitle": "{{total}}개 항목을 삭제할까요?",
-    "severalMessage": "{{total}}개 항목이 영구적으로 삭제됩니다. 링크는 링크만 삭제됩니다."
+    "severalMessage": "{{total}}개 항목이 영구적으로 삭제됩니다. 링크는 링크만 삭제됩니다.",
+    "trashMessage": "\"{{name}}\"을(를) 휴지통으로 옮깁니다.",
+    "trashLinkMessage": "\"{{name}}\" 링크만 휴지통으로 옮깁니다. 링크가 가리키는 대상은 그대로 둡니다.",
+    "severalTrashMessage": "항목 {{total}}개를 휴지통으로 옮깁니다. 링크는 링크만 옮깁니다.",
+    "trashConfirm": "휴지통으로 이동",
+    "noTrash": "이 디스크에는 휴지통이 없습니다.",
+    "noTrashFor": "다음 항목은 디스크에 휴지통이 없어 영구적으로 삭제됩니다: {{names}}"
   },
   "copied": {
     "path": "경로를 복사했습니다",
@@ -61,5 +70,45 @@
     "confirm": "이동",
     "projectFolder": "프로젝트 폴더",
     "several": "{{total}}개"
+  },
+  "transfers": {
+    "uploading": "{{name}} 업로드 중",
+    "downloading": "{{name}} 다운로드 중",
+    "stop": "중지",
+    "failed": "{{name}}을(를) 저장하지 못했습니다.",
+    "savedAsZip": "그 자리에는 파일을 따로 놓을 수 없어 {{name}}을(를) ZIP 파일로 저장했습니다.",
+    "toDownloads": "브라우저에서는 놓은 자리에 저장할 수 없어 {{name}}을(를) 다운로드 폴더에 저장합니다.",
+    "needsHelper": "{{name}}을(를) 다운로드 폴더에 저장합니다. 놓은 자리에 저장하려면 이 컴퓨터의 호스트에도 이 버전의 Files+를 설치하세요.",
+    "saved": "{{name}}을(를) 저장했습니다",
+    "skipped": "저장하지 못한 항목: {{names}}",
+    "onClipboard": "이제 다른 앱에 {{name}}을(를) 붙여넣을 수 있습니다",
+    "tooLargeForClipboard": "이 컴퓨터의 클립보드에 넣기에는 너무 큽니다. 대신 창 밖으로 끌어 놓으세요."
+  },
+  "view": {
+    "hidden": "숨김 파일 표시",
+    "ignored": "Git 무시 파일 표시",
+    "compact": "단일 폴더 한 줄로 표시",
+    "name": "이름순 정렬",
+    "modified": "수정한 날짜순 정렬",
+    "type": "종류순 정렬"
+  },
+  "search": {
+    "inFolder": "{{folder}} 안에서",
+    "everywhere": "프로젝트 전체에서 찾기"
+  },
+  "undo": {
+    "create": "만들기 실행 취소",
+    "rename": "이름 변경 실행 취소",
+    "move": "이동 실행 취소",
+    "copy": "복사 실행 취소",
+    "delete": "삭제 실행 취소",
+    "done": "실행을 취소했습니다",
+    "nothing": "취소할 작업이 없습니다.",
+    "newer": "그사이 다른 작업이 있었습니다. 다시 시도하세요.",
+    "missing": "\"{{name}}\" 항목이 원래 있던 자리에 없어 실행을 취소할 수 없습니다.",
+    "changed": "\"{{name}}\" 항목이 그 뒤에 바뀌어 그대로 두었습니다.",
+    "taken": "\"{{name}}\" 자리에 다른 항목이 있어 되돌릴 수 없습니다.",
+    "noFolder": "\"{{name}}\" 항목이 있던 폴더가 없어져 되돌릴 수 없습니다.",
+    "noTrash": "이 디스크에는 휴지통이 없어 \"{{name}}\" 항목을 그대로 두었습니다."
   }
 }

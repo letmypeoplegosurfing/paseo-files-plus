@@ -2,100 +2,118 @@
   "en": {
     "guide": "Guide",
     "find": "Find files",
-    "findHint": "Type part of a name. Several words narrow the search by path.",
+    "findHint": "Type part of a name. Several words narrow the search by path. The button beside the field searches inside files, and \"Find in this folder\" in a folder's menu searches only there.",
     "insert": "Insert a path",
     "insertHint": "Drag an item into a chat or terminal, or choose Insert path in its menu.",
     "move": "Move and copy",
-    "moveHint": "Drag items to another folder to move them. Hold Option (Alt) while dropping to copy.",
+    "moveHint": "Drag items to another folder to move them. Hold Option (Alt) while dropping to copy. Command (Control)+C and V copy and paste, and Command+Option+V moves.",
+    "exchange": "Other apps",
+    "exchangeHint": "Drop files from other apps on a folder to move them there. On a remote host, they are copied. Drag items out of the window to save a copy. In the desktop app on a Mac, files and folders land where you drop them. Download to folder... in the menu saves them in a folder that you pick.",
     "remove": "Delete",
-    "removeHint": "Deleted items cannot be restored."
+    "removeHint": "Deleted items go to the trash of the computer that has the files. Where there is no trash, the dialog says that they are deleted permanently. Command (Control)+Z, or Undo in the menu, takes back the last action."
   },
   "ko": {
     "guide": "사용 안내",
     "find": "파일 찾기",
-    "findHint": "이름의 일부를 입력하세요. 단어를 여러 개 입력하면 경로까지 비교해 결과를 좁힙니다.",
+    "findHint": "이름의 일부를 입력하세요. 단어를 여러 개 입력하면 경로까지 비교해 결과를 좁힙니다. 입력란 옆의 버튼을 누르면 파일 내용을 검색하고, 폴더 메뉴의 '이 폴더에서 내용 찾기'를 선택하면 그 폴더 안에서만 검색합니다.",
     "insert": "경로 넣기",
     "insertHint": "항목을 채팅이나 터미널로 끌어다 놓거나, 항목의 메뉴에서 경로 넣기를 선택하세요.",
     "move": "이동과 복사",
-    "moveHint": "항목을 다른 폴더로 끌어다 놓으면 이동합니다. Option(Alt) 키를 누른 채 놓으면 복사합니다.",
+    "moveHint": "항목을 다른 폴더로 끌어다 놓으면 이동합니다. Option(Alt) 키를 누른 채 놓으면 복사합니다. Command(Control)+C와 V로 복사해 붙여넣고, Command+Option+V로 이동합니다.",
+    "exchange": "다른 앱과 주고받기",
+    "exchangeHint": "다른 앱의 파일을 폴더에 끌어다 놓으면 그 폴더로 이동합니다. 원격 호스트에서는 복사합니다. 항목을 창 밖으로 끌어다 놓으면 사본을 저장합니다. Mac의 데스크톱 앱에서는 파일과 폴더가 놓은 자리에 그대로 저장됩니다. 메뉴의 '폴더에 다운로드...'를 선택하면 직접 고른 폴더에 저장합니다.",
     "remove": "삭제",
-    "removeHint": "삭제한 항목은 복구할 수 없습니다."
+    "removeHint": "삭제한 항목은 파일이 있는 컴퓨터의 휴지통으로 이동합니다. 휴지통이 없는 곳에서는 영구적으로 삭제된다고 확인 창에 표시합니다. Command(Control)+Z를 누르거나 메뉴에서 실행 취소를 선택하면 마지막 작업을 되돌립니다."
   },
   "ja": {
     "guide": "使い方",
     "find": "ファイルを探す",
-    "findHint": "名前の一部を入力します。複数の語を入力すると、パスでも絞り込めます。",
+    "findHint": "名前の一部を入力します。複数の単語を入力すると、パスで絞り込めます。入力欄の横のボタンでファイルの内容を検索し、フォルダーのメニューの「このフォルダー内を検索」でそのフォルダーの中だけを検索します。",
     "insert": "パスを挿入",
     "insertHint": "項目をチャットやターミナルにドラッグするか、メニューから「パスを挿入」を選びます。",
     "move": "移動とコピー",
-    "moveHint": "項目を別のフォルダーにドラッグすると移動します。Option（Alt）を押しながらドロップするとコピーします。",
+    "moveHint": "項目を別のフォルダにドラッグすると移動します。Option（Alt）を押しながらドロップするとコピーします。Command（Control）+C と V でコピーと貼り付け、Command+Option+V で移動します。",
+    "exchange": "ほかのアプリとのやり取り",
+    "exchangeHint": "ほかのアプリのファイルをフォルダにドロップすると、そこに移動します。リモートホストではコピーします。項目をウィンドウの外にドラッグすると、コピーを保存します。Mac のデスクトップアプリでは、ファイルもフォルダもドロップした場所にそのまま保存されます。メニューの「フォルダにダウンロード...」では、選んだフォルダに保存します。",
     "remove": "削除",
-    "removeHint": "削除した項目は元に戻せません。"
+    "removeHint": "削除した項目は、ファイルがあるコンピューターのゴミ箱に移動します。ゴミ箱がない場所では、完全に削除されることを確認画面に表示します。Command（Control）+Z またはメニューの取り消しで、最後の操作を元に戻します。"
   },
   "zh-CN": {
     "guide": "使用指南",
     "find": "查找文件",
-    "findHint": "输入名称的一部分。输入多个词可按路径缩小范围。",
+    "findHint": "输入名称的一部分。输入多个词可按路径缩小范围。输入框旁的按钮用于搜索文件内容，文件夹菜单中的“在此文件夹中查找”只在该文件夹内搜索。",
     "insert": "插入路径",
     "insertHint": "将项目拖到聊天或终端中，或在其菜单中选择“插入路径”。",
     "move": "移动和复制",
-    "moveHint": "将项目拖到其他文件夹即可移动。放下时按住 Option (Alt) 可复制。",
+    "moveHint": "将项目拖到其他文件夹即可移动。放下时按住 Option（Alt）则为复制。Command（Control）+C 和 V 用于复制和粘贴，Command+Option+V 用于移动。",
+    "exchange": "与其他应用交换",
+    "exchangeHint": "将其他应用中的文件拖放到文件夹即可移入。在远程主机上则为复制。将项目拖出窗口会保存一份副本。在 Mac 的桌面应用中，文件和文件夹会原样保存到拖放位置。菜单中的“下载到文件夹...”会保存到你选择的文件夹。",
     "remove": "删除",
-    "removeHint": "删除的项目无法恢复。"
+    "removeHint": "删除的项目会移到文件所在计算机的废纸篓（回收站）。没有废纸篓时，对话框会说明将永久删除。按 Command (Control)+Z 或使用菜单中的撤销，可撤销上一次操作。"
   },
   "es": {
     "guide": "Guía",
     "find": "Buscar archivos",
-    "findHint": "Escribe parte del nombre. Con varias palabras, la búsqueda se limita por ruta.",
+    "findHint": "Escribe parte de un nombre. Varias palabras acotan la búsqueda por ruta. El botón junto al campo busca dentro de los archivos, y «Buscar en esta carpeta» en el menú de una carpeta busca solo allí.",
     "insert": "Insertar una ruta",
     "insertHint": "Arrastra un elemento a un chat o terminal, o elige Insertar ruta en su menú.",
     "move": "Mover y copiar",
-    "moveHint": "Arrastra elementos a otra carpeta para moverlos. Mantén pulsada Opción (Alt) al soltarlos para copiarlos.",
+    "moveHint": "Arrastra elementos a otra carpeta para moverlos. Mantén pulsada la tecla Opción (Alt) al soltar para copiarlos. Comando (Control)+C y V copian y pegan, y Comando+Opción+V mueve.",
+    "exchange": "Otras aplicaciones",
+    "exchangeHint": "Suelta archivos de otras aplicaciones en una carpeta para moverlos allí. En un host remoto, se copian. Arrastra elementos fuera de la ventana para guardar una copia. En la aplicación de escritorio para Mac, los archivos y las carpetas se guardan donde los sueltas. Descargar en una carpeta... en el menú los guarda en la carpeta que elijas.",
     "remove": "Eliminar",
-    "removeHint": "Los elementos eliminados no se pueden recuperar."
+    "removeHint": "Los elementos eliminados van a la papelera del equipo que tiene los archivos. Si no hay papelera, el diálogo avisa de que se eliminan de forma permanente. Command (Control)+Z, o Deshacer en el menú, revierte la última acción."
   },
   "fr": {
     "guide": "Guide",
     "find": "Rechercher des fichiers",
-    "findHint": "Saisissez une partie du nom. Plusieurs mots affinent la recherche selon le chemin.",
+    "findHint": "Saisissez une partie du nom. Plusieurs mots affinent la recherche par chemin. Le bouton à côté du champ cherche dans le contenu des fichiers, et « Rechercher dans ce dossier » dans le menu d'un dossier ne cherche que là.",
     "insert": "Insérer un chemin",
     "insertHint": "Faites glisser un élément dans un chat ou un terminal, ou choisissez Insérer le chemin dans son menu.",
     "move": "Déplacer et copier",
-    "moveHint": "Faites glisser des éléments vers un autre dossier pour les déplacer. Maintenez Option (Alt) en les déposant pour les copier.",
+    "moveHint": "Faites glisser des éléments vers un autre dossier pour les déplacer. Maintenez Option (Alt) en les déposant pour les copier. Commande (Ctrl)+C et V copient et collent, et Commande+Option+V déplace.",
+    "exchange": "Autres applications",
+    "exchangeHint": "Déposez des fichiers d’autres applications sur un dossier pour les y déplacer. Sur un hôte distant, ils sont copiés. Faites glisser des éléments hors de la fenêtre pour en enregistrer une copie. Dans l’application de bureau sur Mac, les fichiers et les dossiers arrivent là où vous les déposez. Télécharger dans un dossier... dans le menu les enregistre dans le dossier de votre choix.",
     "remove": "Supprimer",
-    "removeHint": "Les éléments supprimés ne peuvent pas être restaurés."
+    "removeHint": "Les éléments supprimés vont dans la corbeille de l'ordinateur qui contient les fichiers. S'il n'y a pas de corbeille, la boîte de dialogue indique que la suppression est définitive. Command (Control)+Z, ou l'annulation dans le menu, revient sur la dernière action."
   },
   "pt-BR": {
     "guide": "Guia",
     "find": "Localizar arquivos",
-    "findHint": "Digite parte do nome. Várias palavras restringem a busca pelo caminho.",
+    "findHint": "Digite parte de um nome. Várias palavras refinam a busca pelo caminho. O botão ao lado do campo busca dentro dos arquivos, e \"Buscar nesta pasta\" no menu de uma pasta busca só nela.",
     "insert": "Inserir um caminho",
     "insertHint": "Arraste um item para um chat ou terminal, ou escolha Inserir caminho no menu do item.",
     "move": "Mover e copiar",
-    "moveHint": "Arraste itens para outra pasta para movê-los. Segure Option (Alt) ao soltar para copiar.",
+    "moveHint": "Arraste itens para outra pasta para movê-los. Segure Option (Alt) ao soltar para copiar. Command (Control)+C e V copiam e colam, e Command+Option+V move.",
+    "exchange": "Outros aplicativos",
+    "exchangeHint": "Solte arquivos de outros aplicativos em uma pasta para movê-los para lá. Em um host remoto, eles são copiados. Arraste itens para fora da janela para salvar uma cópia. No aplicativo de desktop no Mac, arquivos e pastas ficam onde você os solta. Baixar para uma pasta... no menu salva na pasta que você escolher.",
     "remove": "Excluir",
-    "removeHint": "Itens excluídos não podem ser recuperados."
+    "removeHint": "Os itens excluídos vão para a lixeira do computador que tem os arquivos. Onde não há lixeira, a caixa de diálogo avisa que a exclusão é permanente. Command (Control)+Z, ou Desfazer no menu, reverte a última ação."
   },
   "ru": {
     "guide": "Руководство",
     "find": "Поиск файлов",
-    "findHint": "Введите часть имени. Несколько слов сужают поиск по пути.",
+    "findHint": "Введите часть имени. Несколько слов сужают поиск по пути. Кнопка рядом с полем ищет в содержимом файлов, а пункт «Найти в этой папке» в меню папки ищет только в ней.",
     "insert": "Вставка пути",
     "insertHint": "Перетащите элемент в чат или терминал либо выберите «Вставить путь» в его меню.",
     "move": "Перемещение и копирование",
-    "moveHint": "Перетащите элементы в другую папку, чтобы переместить их. Чтобы скопировать, отпускайте с нажатой клавишей Option (Alt).",
+    "moveHint": "Перетащите элементы в другую папку, чтобы переместить их. Удерживайте Option (Alt) при отпускании, чтобы скопировать. Command (Control)+C и V копируют и вставляют, а Command+Option+V перемещает.",
+    "exchange": "Другие приложения",
+    "exchangeHint": "Перетащите файлы из других приложений на папку, чтобы переместить их туда. На удалённом хосте они копируются. Перетащите элементы за пределы окна, чтобы сохранить копию. В настольном приложении на Mac файлы и папки сохраняются там, куда вы их перетащили. Пункт меню «Скачать в папку...» сохраняет их в выбранную папку.",
     "remove": "Удаление",
-    "removeHint": "Удалённые элементы нельзя восстановить."
+    "removeHint": "Удалённые объекты попадают в корзину компьютера, на котором хранятся файлы. Если корзины нет, в окне сказано, что они удаляются навсегда. Command (Control)+Z или отмена в меню возвращает последнее действие."
   },
   "ar": {
     "guide": "الدليل",
     "find": "البحث عن الملفات",
-    "findHint": "اكتب جزءًا من الاسم. كتابة عدة كلمات تضيّق البحث حسب المسار.",
+    "findHint": "اكتب جزءًا من الاسم. تضيّق عدة كلمات البحث حسب المسار. يبحث الزر المجاور للحقل داخل الملفات، ويبحث \"البحث في هذا المجلد\" في قائمة المجلد داخله فقط.",
     "insert": "إدراج مسار",
     "insertHint": "اسحب عنصرًا إلى محادثة أو طرفية، أو اختر «إدراج المسار» من قائمته.",
     "move": "النقل والنسخ",
-    "moveHint": "اسحب العناصر إلى مجلد آخر لنقلها. اضغط مع الاستمرار على Option (Alt) عند الإفلات لنسخها.",
+    "moveHint": "اسحب العناصر إلى مجلد آخر لنقلها. اضغط مع الاستمرار على Option ‏(Alt) عند الإفلات لنسخها. يُستخدم Command ‏(Control)+C وV للنسخ واللصق، وCommand+Option+V للنقل.",
+    "exchange": "التطبيقات الأخرى",
+    "exchangeHint": "أفلت ملفات من تطبيقات أخرى على مجلد لنقلها إليه. على مضيف بعيد يتم نسخها. اسحب العناصر خارج النافذة لحفظ نسخة منها. في تطبيق سطح المكتب على Mac تُحفظ الملفات والمجلدات حيث تفلتها. يحفظها خيار «تنزيل إلى مجلد...» في القائمة في مجلد تختاره.",
     "remove": "الحذف",
-    "removeHint": "لا يمكن استعادة العناصر المحذوفة."
+    "removeHint": "تنتقل العناصر المحذوفة إلى سلة المهملات في الكمبيوتر الذي يحتوي على الملفات. وإذا لم توجد سلة مهملات، يوضح مربع الحوار أن الحذف نهائي. يتراجع Command (Control)+Z، أو خيار التراجع في القائمة، عن آخر إجراء."
   }
 }

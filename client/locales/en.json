@@ -17,14 +17,17 @@
     "cut": "Cut",
     "copy": "Copy",
     "paste": "Paste",
-    "openInTerminal": "Open in terminal"
+    "openInTerminal": "Open in terminal",
+    "upload": "Upload files",
+    "findInFolder": "Find in this folder",
+    "downloadTo": "Download to folder..."
   },
   "toolbar": {
     "refresh": "Refresh files",
-    "hideHiddenFiles": "Hide hidden files",
-    "showHiddenFiles": "Show hidden files",
     "collapseAll": "Collapse all folders",
-    "search": "Find by name"
+    "search": "Find by name",
+    "view": "View options",
+    "searchContents": "Find in files"
   },
   "states": {
     "loading": "Loading files...",
@@ -49,7 +52,13 @@
     "linkMessage": "Only the link \"{{name}}\" is deleted. Its target is kept.",
     "externalMessage": "This item is outside the project: {{path}}",
     "severalTitle": "Delete {{total}} items?",
-    "severalMessage": "{{total}} items will be permanently deleted. For links, only the link is deleted."
+    "severalMessage": "{{total}} items will be permanently deleted. For links, only the link is deleted.",
+    "trashMessage": "\"{{name}}\" will be moved to the trash.",
+    "trashLinkMessage": "Only the link \"{{name}}\" is moved to the trash. Its target is kept.",
+    "severalTrashMessage": "{{total}} items will be moved to the trash. For links, only the link is moved.",
+    "trashConfirm": "Move to trash",
+    "noTrash": "There is no trash on this disk.",
+    "noTrashFor": "These items have no trash on their disk and will be permanently deleted: {{names}}"
   },
   "copied": {
     "path": "Path copied",
@@ -61,5 +70,45 @@
     "confirm": "Move",
     "projectFolder": "project folder",
     "several": "{{total}} items"
+  },
+  "transfers": {
+    "uploading": "Uploading {{name}}",
+    "downloading": "Downloading {{name}}",
+    "stop": "Stop",
+    "failed": "Could not save {{name}}.",
+    "savedAsZip": "{{name}} was saved as a ZIP file, because Files+ could not put separate files there.",
+    "toDownloads": "{{name}} goes to the downloads folder, because browsers cannot save it where it was dropped.",
+    "needsHelper": "{{name}} goes to the downloads folder. To save files where you drop them, install this version of Files+ on the host of this computer too.",
+    "saved": "Saved {{name}}",
+    "skipped": "These items could not be saved: {{names}}",
+    "onClipboard": "{{name}} can now be pasted in other apps",
+    "tooLargeForClipboard": "This is too large for the clipboard of this computer. Drag it out of the window instead."
+  },
+  "view": {
+    "hidden": "Hidden files",
+    "ignored": "Git-ignored files",
+    "compact": "Compact folders",
+    "name": "Sort by name",
+    "modified": "Sort by date modified",
+    "type": "Sort by type"
+  },
+  "search": {
+    "inFolder": "In {{folder}}",
+    "everywhere": "Search the whole project"
+  },
+  "undo": {
+    "create": "Undo creating",
+    "rename": "Undo renaming",
+    "move": "Undo moving",
+    "copy": "Undo copying",
+    "delete": "Undo deleting",
+    "done": "Undone",
+    "nothing": "There is nothing to undo.",
+    "newer": "Something else was changed in the meantime. Try again.",
+    "missing": "\"{{name}}\" cannot be undone because the item is no longer where it was left.",
+    "changed": "\"{{name}}\" was changed since, so it is kept.",
+    "taken": "\"{{name}}\" cannot be put back because another item has its place.",
+    "noFolder": "\"{{name}}\" cannot be put back because its folder no longer exists.",
+    "noTrash": "\"{{name}}\" is kept because there is no trash on this disk."
   }
 }

@@ -1,4 +1,5 @@
 import { Platform } from "react-native";
+import { hangulLetter } from "./keyboard";
 
 // Everything that needs a browser or Paseo's desktop shell. On phones each export does nothing.
 
@@ -11,6 +12,10 @@ interface OpenTarget {
 /** The parts of the desktop app's bridge used here. Not a public API, so every part may be absent. */
 interface DesktopBridge {
   invoke?(command: string): Promise<unknown>;
+  dialog?: {
+    open?(options: { directory: true; createDirectory: true }): Promise<string | null>;
+  };
+  webUtils?: { getPathForFile?(file: Blob): string };
   editor?: {
     listTargets?(): Promise<OpenTarget[]>;
     openTarget?(input: {
@@ -28,12 +33,45 @@ interface DownloadLink {
   remove(): void;
 }
 
+interface FileInput {
+  type: string;
+  multiple: boolean;
+  style: { display: string };
+  files: Iterable<NamedFile> | null;
+  addEventListener(type: "change" | "cancel", listener: () => void): void;
+  click(): void;
+  remove(): void;
+}
+
+/** A folder that the user gave the browser access to, as far as it is used here. */
+export interface PickedFolder {
+  getDirectoryHandle(name: string, options?: { create: boolean }): Promise<PickedFolder>;
+  getFileHandle(
+    name: string,
+    options?: { create: boolean },
+  ): Promise<{ createWritable(): Promise<PickedFile> }>;
+  removeEntry(name: string, options: { recursive: boolean }): Promise<void>;
+}
+
+export interface PickedFile {
+  write(content: Uint8Array): Promise<void>;
+  close(): Promise<void>;
+  abort(): Promise<void>;
+}
+
 interface WebGlobals {
   paseoDesktop?: DesktopBridge;
+  showDirectoryPicker?(options: { mode: "readwrite" }): Promise<PickedFolder>;
+  crypto: { getRandomValues(bytes: Uint8Array): Uint8Array };
+  screenX: number;
+  screenY: number;
+  outerWidth: number;
+  outerHeight: number;
   localStorage: { getItem(key: string): string | null };
   document: {
     createElement(tag: "a"): DownloadLink;
-    body: { appendChild(node: DownloadLink): void };
+    createElement(tag: "input"): FileInput;
+    body: { appendChild(node: DownloadLink | FileInput): void };
   };
 }
 
@@ -44,6 +82,54 @@ export interface DesktopActions {
   editor: { label: string; openFolder(path: string): Promise<void> } | null;
 }
 
+const NO_HOST_MS = 10_000;
+let localHost: { id: Promise<string | null>; until: number } | undefined;
+
+/** The id of the host that the desktop app runs on this computer. Null in browsers. */
+export function localHostId(): Promise<string | null> {
+  const invoke = web?.paseoDesktop?.invoke;
+  if (!invoke) return Promise.resolve(null);
+  // The app starts a program for each answer.
+  if (!localHost || Date.now() > localHost.until) {
+    const id = invoke("desktop_daemon_status").then(
+      (status) => (status as { serverId?: string } | null)?.serverId ?? null,
+    );
+    const current = { id, until: Infinity };
+    localHost = current;
+    // The host may still be starting.
+    const askAgain = () => void (current.until = Date.now() + NO_HOST_MS);
+    id.then((known) => known ?? askAgain(), askAgain);
+  }
+  return localHost.id;
+}
+
+/** 32 random bytes in letters and digits. */
+export function randomId(): string {
+  const bytes = web?.crypto.getRandomValues(new Uint8Array(32)) ?? [];
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+export const isDesktopApp = web?.paseoDesktop !== undefined;
+
+/** Lets the user pick a folder in the desktop app. Gives its path, or null if they cancel. */
+export const pickFolderPath = web?.paseoDesktop?.dialog?.open
+  ? async () =>
+      (await web.paseoDesktop?.dialog?.open?.({ directory: true, createDirectory: true })) ?? null
+  : null;
+
+/** The same in a browser. The desktop app has this too, but does not let it write. */
+export const pickFolder =
+  web?.showDirectoryPicker && !isDesktopApp
+    ? async (): Promise<PickedFolder | null> => {
+        try {
+          return (await web.showDirectoryPicker?.({ mode: "readwrite" })) ?? null;
+        } catch (error) {
+          if ((error as Error).name === "AbortError") return null;
+          throw error;
+        }
+      }
+    : null;
+
 /** Null unless this is the desktop app on the same computer as the host that owns the files. */
 export async function loadDesktopActions(input: {
   hostId: string;
@@ -52,9 +138,7 @@ export async function loadDesktopActions(input: {
   const bridge = web?.paseoDesktop;
   const listTargets = bridge?.editor?.listTargets;
   const openTarget = bridge?.editor?.openTarget;
-  if (!bridge?.invoke || !listTargets || !openTarget) return null;
-  const status = (await bridge.invoke("desktop_daemon_status")) as { serverId?: string } | null;
-  if (status?.serverId !== input.hostId) return null;
+  if (!listTargets || !openTarget || (await localHostId()) !== input.hostId) return null;
 
   const targets = await listTargets();
   const fileManager = targets.find((target) => target.kind === "file-manager");
@@ -86,11 +170,50 @@ function preferredEditorId(input: { hostId: string; projectId: string | null }):
 }
 
 export const canDownload = web !== null;
+/** Phones would need a file picker, which Paseo does not offer to plugins. */
+export const canPickFiles = web !== null;
 
-export function saveFile(bytes: Uint8Array, fileName: string): void {
+/** Lets the user pick files. Gives nothing if they cancel. */
+export function pickFiles(): Promise<DroppedItem[]> {
+  return new Promise((done) => {
+    if (!web) return done([]);
+    const input = web.document.createElement("input");
+    input.type = "file";
+    input.multiple = true;
+    input.style.display = "none";
+    const finish = (items: DroppedItem[]) => {
+      input.remove();
+      done(items);
+    };
+    input.addEventListener("change", () => finish(readFiles([...(input.files ?? [])])));
+    input.addEventListener("cancel", () => finish([]));
+    // Some browsers ignore an input that is not in the page.
+    web.document.body.appendChild(input);
+    input.click();
+  });
+}
+
+/** React Native types its own `Blob`, which takes no bytes. This runs with the browser one. */
+export function toBlob(parts: Uint8Array[]): Blob {
+  return new Blob(parts as unknown as Blob[]);
+}
+
+export async function bytesOf(content: Blob): Promise<Uint8Array> {
+  return new Uint8Array(await new Response(content).arrayBuffer());
+}
+
+/** An address for content in memory. It takes up that memory until it is released. */
+export function addressOf(content: Blob): string {
+  return URL.createObjectURL(content);
+}
+
+export function releaseAddress(url: string, delayMs: number): void {
+  setTimeout(() => URL.revokeObjectURL(url), delayMs);
+}
+
+export function saveFile(content: Blob, fileName: string): void {
   if (!web) return;
-  // React Native types its own `Blob`, which takes no bytes. This runs with the browser one.
-  const url = URL.createObjectURL(new Blob([bytes as unknown as Blob]));
+  const url = addressOf(content);
   const link = web.document.createElement("a");
   link.href = url;
   link.download = fileName;
@@ -98,7 +221,7 @@ export function saveFile(bytes: Uint8Array, fileName: string): void {
   link.click();
   link.remove();
   // The browser may still be reading the blob while its save prompt is open.
-  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  releaseAddress(url, 60_000);
 }
 
 /** Props that report a right click. React Native's types do not know this web-only event. */
@@ -121,6 +244,8 @@ export interface KeyPress {
   key: string;
   /** Command on a Mac, Control elsewhere. */
   command: boolean;
+  /** Option on a Mac, Alt elsewhere. */
+  option: boolean;
   shift: boolean;
 }
 
@@ -130,6 +255,7 @@ export function onKeys(press: (key: KeyPress) => boolean): object {
   return {
     onKeyDown(event: {
       key: string;
+      code: string;
       metaKey: boolean;
       ctrlKey: boolean;
       shiftKey: boolean;
@@ -137,9 +263,12 @@ export function onKeys(press: (key: KeyPress) => boolean): object {
       preventDefault(): void;
       stopPropagation(): void;
     }) {
-      if (event.altKey) return;
       const command = event.metaKey || event.ctrlKey;
-      if (!press({ key: event.key, command, shift: event.shiftKey })) return;
+      // With Hangul or Cyrillic input, or with Option, `key` is not the letter on the key.
+      const letter = /^[\x20-\x7e]$/.test(event.key) ? null : /^Key([A-Z])$/.exec(event.code);
+      const typed = event.key === "Process" ? (hangulLetter(event.code) ?? "") : event.key;
+      const key = command && letter ? letter[1].toLowerCase() : typed;
+      if (!press({ key, command, option: event.altKey, shift: event.shiftKey })) return;
       event.preventDefault();
       event.stopPropagation();
     },
@@ -152,26 +281,75 @@ export function modifiersOf(nativeEvent: object): { command: boolean; shift: boo
   return { command: Boolean(metaKey || ctrlKey), shift: Boolean(shiftKey) };
 }
 
+/** A file or folder as the browser hands it over in a drop. */
+interface DroppedEntry {
+  isDirectory: boolean;
+  name: string;
+  file(done: (file: Blob) => void, failed: (error: Error) => void): void;
+  createReader(): {
+    readEntries(done: (entries: DroppedEntry[]) => void, failed: (error: Error) => void): void;
+  };
+}
+
+type NamedFile = Blob & { name: string };
+
+interface DroppedData {
+  files: Iterable<NamedFile>;
+  items: Iterable<{ webkitGetAsEntry?(): DroppedEntry | null }>;
+}
+
 interface DragEventLike {
   altKey: boolean;
-  dataTransfer: { effectAllowed: string; dropEffect: string; setData(t: string, v: string): void };
+  button: number;
+  pointerType?: string;
+  screenX: number;
+  screenY: number;
+  relatedTarget: unknown;
+  dataTransfer: DroppedData & {
+    effectAllowed: string;
+    dropEffect: string;
+    types: readonly string[];
+    setData(type: string, value: string): void;
+  };
   preventDefault(): void;
   stopPropagation(): void;
 }
 
 interface DragElement {
   draggable: boolean;
+  contains(other: unknown): boolean;
   addEventListener(type: string, listener: (event: DragEventLike) => void): void;
   removeEventListener(type: string, listener: (event: DragEventLike) => void): void;
 }
 
+/** Something dropped or pasted from outside the app. */
+export interface DroppedItem {
+  name: string;
+  /** Where it is on this computer. Only the desktop app knows. */
+  source: string | null;
+  /** Reads the content, one call of `visit` after another. Folders come before what they hold. */
+  read(visit: (path: string, file: Blob | null) => Promise<void>): Promise<void>;
+}
+
 export interface DragHandlers {
-  /** What a drop outside the tree inserts. Leave out for a place that only takes drops. */
-  start?(): string;
-  /** Returns whether a drop is possible here. */
-  over(): boolean;
-  drop(copy: boolean): void;
-  end(): void;
+  /** The pointer went down, and a drag may follow. */
+  press?(): void;
+  /** The pointer went up without a drag. */
+  release?(): void;
+  /** Leave out for a place that only takes drops. */
+  start?(): {
+    /** What a drop on a chat or terminal inserts. */
+    text: string;
+    /** What a drop outside the app saves. Null if it cannot be loaded right after the drop. */
+    file: { name: string; url: string } | null;
+  };
+  /** Returns what a drop would do here, or null if it is not possible. */
+  over(drag: { external: boolean; copy: boolean }): "move" | "copy" | null;
+  /** The drag left the tree, and may come back. */
+  leave?(): void;
+  drop(copy: boolean, external: DroppedItem[] | null): void;
+  /** `outside` when the drag ended beyond the window, and nothing there took it. */
+  end(outside?: boolean): void;
 }
 
 /** The parts of the page used to insert text into Paseo's inputs. */
@@ -302,33 +480,157 @@ function insertText(input: PageInput, text: string): void {
   );
 }
 
+/** Set while something from this tree is dragged, which can look like files to the browser too. */
+let isOwnDrag = false;
+
+const isExternal = (event: DragEventLike) =>
+  !isOwnDrag && event.dataTransfer.types.includes("Files");
+
+/** Must run during the event. The browser clears the data right after it. */
+function readDropped(data: DroppedData): DroppedItem[] {
+  // Text comes as an item as well, but has no entry.
+  const entries = [...data.items].flatMap((item) => item.webkitGetAsEntry?.() ?? []);
+  const files = [...data.files];
+  return readFiles(files, entries.length === files.length ? entries : []);
+}
+
+function readFiles(files: NamedFile[], entries: DroppedEntry[] = []): DroppedItem[] {
+  const pathOf = web?.paseoDesktop?.webUtils?.getPathForFile;
+  return files.map((file, index) => {
+    const entry = entries[index];
+    return {
+      name: file.name,
+      source: pathOf?.(file) || null,
+      read: (visit) =>
+        entry ? readEntry(entry, entry.name, visit) : visit(file.name, file as Blob),
+    };
+  });
+}
+
+async function readEntry(
+  entry: DroppedEntry,
+  path: string,
+  visit: (path: string, file: Blob | null) => Promise<void>,
+): Promise<void> {
+  if (!entry.isDirectory) {
+    return visit(path, await new Promise<Blob>((done, failed) => entry.file(done, failed)));
+  }
+  await visit(path, null);
+  const reader = entry.createReader();
+  for (;;) {
+    // Each call returns only some of the entries.
+    const children = await new Promise<DroppedEntry[]>((done, failed) =>
+      reader.readEntries(done, failed),
+    );
+    if (children.length === 0) return;
+    for (const child of children) await readEntry(child, `${path}/${child.name}`, visit);
+  }
+}
+
+function endedOutside(event: DragEventLike): boolean {
+  if (!web || event.dataTransfer.dropEffect !== "none") return false;
+  const [x, y] = [event.screenX - web.screenX, event.screenY - web.screenY];
+  return x < 0 || y < 0 || x > web.outerWidth || y > web.outerHeight;
+}
+
+/**
+ * Reports a paste while the view has the focus, with the files on the system clipboard. The event
+ * itself goes to where text was last selected, so it has to be caught for the whole page.
+ */
+export function attachPaste(
+  view: unknown,
+  paste: (items: DroppedItem[]) => void,
+): (() => void) | undefined {
+  if (!web || !view) return undefined;
+  const target = globalThis as unknown as {
+    document: { activeElement: unknown };
+    addEventListener(type: "paste", listener: (event: PasteEvent) => void, capture: true): void;
+    removeEventListener(type: "paste", listener: (event: PasteEvent) => void, capture: true): void;
+  };
+  const listener = (event: PasteEvent) => {
+    if (target.document.activeElement !== view) return;
+    event.preventDefault();
+    event.stopPropagation();
+    paste(event.clipboardData ? readDropped(event.clipboardData) : []);
+  };
+  target.addEventListener("paste", listener, true);
+  return () => target.removeEventListener("paste", listener, true);
+}
+
+interface PasteEvent {
+  clipboardData: DroppedData | null;
+  preventDefault(): void;
+  stopPropagation(): void;
+}
+
 /** Makes a view draggable and a place to drop on. Returns the cleanup. */
 export function attachDrag(view: unknown, handlers: () => DragHandlers): (() => void) | undefined {
   if (!web || !view) return undefined;
   const element = view as DragElement;
+  let isTouch = false;
   const listeners: Record<string, (event: DragEventLike) => void> = {
+    pointerdown(event) {
+      isOwnDrag = false;
+      isTouch = event.pointerType === "touch";
+      // A finger mostly scrolls, and there is no window beside this one to drag to.
+      if (event.button === 0 && !isTouch) handlers().press?.();
+    },
+    // A drag cancels the pointer instead.
+    pointerup() {
+      handlers().release?.();
+    },
     dragstart(event) {
-      const text = handlers().start?.();
-      if (text === undefined) return;
+      // Holding a finger on a row is for its menu.
+      if (isTouch) return event.preventDefault();
+      const started = handlers().start?.();
+      if (!started) return;
+      const { text, file } = started;
+      isOwnDrag = true;
       event.stopPropagation();
       event.dataTransfer.effectAllowed = "copyMove";
-      event.dataTransfer.setData("text/plain", text);
+      if (file) {
+        // The browser saves the address under the name wherever the system takes files.
+        const download = `application/octet-stream:${file.name}:${file.url}`;
+        event.dataTransfer.setData("DownloadURL", download);
+        event.dataTransfer.setData("text/plain", text);
+      } else {
+        // With text alone, a file manager would save a file with the path in it.
+        event.dataTransfer.setData("application/x-files-plus", text);
+      }
       acceptOutside(element, text);
     },
     dragover(event) {
-      if (!handlers().over()) return;
+      const effect = handlers().over({ external: isExternal(event), copy: event.altKey });
+      if (!effect) return;
       event.preventDefault();
       event.stopPropagation();
-      event.dataTransfer.dropEffect = event.altKey ? "copy" : "move";
+      event.dataTransfer.dropEffect = effect;
     },
     drop(event) {
       event.preventDefault();
       event.stopPropagation();
-      handlers().drop(event.altKey);
+      handlers().drop(event.altKey, isExternal(event) ? readDropped(event.dataTransfer) : null);
     },
-    dragend() {
+    dragend(event) {
+      isOwnDrag = false;
       stopOutside?.();
-      handlers().end();
+      handlers().end(endedOutside(event));
+    },
+    // Paseo offers to attach files that enter its panes, and counts what enters and leaves them.
+    // Here a drop goes into the tree instead. The rows leave this to the tree around them.
+    dragenter(event) {
+      if (!element.draggable && isExternal(event)) event.stopPropagation();
+    },
+    dragleave(event) {
+      if (element.draggable) return;
+      const hasLeft = !element.contains(event.relatedTarget);
+      if (!isExternal(event)) {
+        if (hasLeft) handlers().leave?.();
+        return;
+      }
+      event.stopPropagation();
+      // A drag from outside does not report its end.
+      if (hasLeft) handlers().end();
     },
   };
   element.draggable = handlers().start !== undefined;

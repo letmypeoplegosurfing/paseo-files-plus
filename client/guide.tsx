@@ -4,7 +4,7 @@ import resources from "./guide.json";
 
 export const guideMessages = defineTranslations({ resources });
 
-const TOPICS = ["find", "insert", "move", "remove"] as const;
+const TOPICS = ["find", "insert", "move", "exchange", "remove"] as const;
 
 /** Explains the plugin on its page under Settings > Plugins. */
 export function Guide() {

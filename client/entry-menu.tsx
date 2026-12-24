@@ -1,5 +1,5 @@
 import type { PluginWorkspacePanelProps } from "@getpaseo/plugin/client";
-import { Icon } from "@getpaseo/plugin/client/ui";
+import { Icon, ScrollView } from "@getpaseo/plugin/client/ui";
 import { useState } from "react";
 import { Modal, Pressable, Text, useWindowDimensions, View } from "react-native";
 
@@ -13,6 +13,8 @@ export interface MenuItem {
   label: string;
   icon: string;
   destructive?: boolean;
+  /** Set for a setting: whether it is on. */
+  checked?: boolean;
   run(): void;
 }
 
@@ -55,8 +57,8 @@ export function EntryMenu({
         onLayout={(event) => setHeight(event.nativeEvent.layout.height)}
         style={{
           position: "absolute",
-          paddingVertical: 4,
-          gap: 2,
+          // More items than a small phone has room for scroll.
+          maxHeight: viewport.height - 2 * MARGIN,
           borderWidth: 1,
           borderColor: colors.border,
           borderRadius: 8,
@@ -65,43 +67,50 @@ export function EntryMenu({
           ...position,
         }}
       >
-        {items.map((item, index) => {
-          const color = item.destructive ? colors.statusDanger : colors.foreground;
-          const startsGroup = index > 0 && items[index - 1]?.group !== item.group;
-          return (
-            <View key={item.key}>
-              {startsGroup ? (
-                <View style={{ height: 1, marginVertical: 4, backgroundColor: colors.border }} />
-              ) : null}
-              <Pressable
-                accessibilityRole="menuitem"
-                onPress={() => onClose(item)}
-                style={(state) => ({
-                  flexDirection: "row",
-                  alignItems: "center",
-                  gap: 8,
-                  minHeight: compact ? 44 : 28,
-                  marginHorizontal: 4,
-                  paddingHorizontal: 8,
-                  borderRadius: 6,
-                  backgroundColor: isActive(state) ? colors.surface2 : "transparent",
-                })}
-              >
-                <Icon
-                  name={item.icon}
-                  size={14}
-                  color={item.destructive ? colors.statusDanger : colors.foregroundMuted}
-                />
-                <Text
-                  numberOfLines={1}
-                  style={{ flex: 1, color, fontSize: theme.fontSize?.base ?? 14 }}
+        <ScrollView
+          style={{ flexGrow: 0 }}
+          contentContainerStyle={{ paddingVertical: 4, gap: 2 }}
+        >
+          {items.map((item, index) => {
+            const color = item.destructive ? colors.statusDanger : colors.foreground;
+            const startsGroup = index > 0 && items[index - 1]?.group !== item.group;
+            return (
+              <View key={item.key}>
+                {startsGroup ? (
+                  <View style={{ height: 1, marginVertical: 4, backgroundColor: colors.border }} />
+                ) : null}
+                <Pressable
+                  accessibilityRole="menuitem"
+                  aria-checked={item.checked}
+                  onPress={() => onClose(item)}
+                  style={(state) => ({
+                    flexDirection: "row",
+                    alignItems: "center",
+                    gap: 8,
+                    minHeight: compact ? 44 : 28,
+                    marginHorizontal: 4,
+                    paddingHorizontal: 8,
+                    borderRadius: 6,
+                    backgroundColor: isActive(state) ? colors.surface2 : "transparent",
+                  })}
                 >
-                  {item.label}
-                </Text>
-              </Pressable>
-            </View>
-          );
-        })}
+                  <Icon
+                    name={item.icon}
+                    size={14}
+                    color={item.destructive ? colors.statusDanger : colors.foregroundMuted}
+                  />
+                  <Text
+                    numberOfLines={1}
+                    style={{ flex: 1, color, fontSize: theme.fontSize?.base ?? 14 }}
+                  >
+                    {item.label}
+                  </Text>
+                  {item.checked ? <Icon name="Check" size={14} color={colors.accent} /> : null}
+                </Pressable>
+              </View>
+            );
+          })}
+        </ScrollView>
       </View>
     </Modal>
   );

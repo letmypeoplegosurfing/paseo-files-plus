@@ -28,7 +28,7 @@ export interface TreeRowProps {
   row: Row;
   theme: PluginWorkspacePanelProps["theme"];
   compact: boolean;
-  selected: boolean;
+  selection: readonly string[];
   /** Dimmed while it waits to be pasted elsewhere. */
   cut: boolean;
   dropTarget: boolean;
@@ -36,6 +36,7 @@ export interface TreeRowProps {
   drag(entry: Entry): DragHandlers;
   onPress(entry: Entry, modifiers: { command: boolean; shift: boolean }): void;
   onMenu(entry: Entry, point: { x: number; y: number }): void;
+  onOpenLine(entry: Entry, line: number): void;
   /** Receives the trimmed name, or null when the edit was cancelled. */
   onEditEnd(edit: PendingEdit, name: string | null): void;
 }
@@ -44,13 +45,14 @@ export function TreeRow({
   row,
   theme,
   compact,
-  selected,
+  selection,
   cut,
   dropTarget,
   git,
   drag,
   onPress,
   onMenu,
+  onOpenLine,
   onEditEnd,
 }: TreeRowProps) {
   const { t } = useTranslation(messages);
@@ -65,7 +67,7 @@ export function TreeRow({
     if (path === null) return undefined;
     return attachDrag(
       view.current,
-      () => dragHandlers.current?.() ?? { over: () => false, drop() {}, end() {} },
+      () => dragHandlers.current?.() ?? { over: () => null, drop() {}, end() {} },
     );
   }, [path]);
   const rowStyle = {
@@ -82,8 +84,32 @@ export function TreeRow({
     return (
       <View style={rowStyle}>
         {guides}
-        <NameInput theme={theme} edit={row.edit} onEnd={(name) => onEditEnd(row.edit, name)} />
+        <NameInput theme={theme} prefix={row.prefix} edit={row.edit} onEnd={(name) => onEditEnd(row.edit, name)} />
       </View>
+    );
+  }
+  if (row.type === "match") {
+    return (
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`${row.entry.name}:${row.line} ${row.text}`}
+        focusable={false}
+        onPress={() => onOpenLine(row.entry, row.line)}
+        style={(state) => [
+          rowStyle,
+          { backgroundColor: isActive(state) ? colors.surface2 : "transparent" },
+        ]}
+      >
+        <Text style={{ fontSize: theme.fontSize?.sm ?? 12, color: colors.foregroundMuted }}>
+          {row.line}
+        </Text>
+        <Text
+          numberOfLines={1}
+          style={{ flex: 1, fontSize: theme.fontSize?.sm ?? 12, color: colors.foreground }}
+        >
+          {row.text}
+        </Text>
+      </Pressable>
     );
   }
   if (row.type !== "entry") {
@@ -106,7 +132,8 @@ export function TreeRow({
     );
   }
 
-  const { entry, expanded, folder } = row;
+  const { entry, expanded, folder, chain } = row;
+  const selected = (chain ?? [entry]).some(({ path }) => selection.includes(path));
   const isDirectory = entry.kind === "directory";
   const gitColor = {
     conflict: colors.statusDanger,
@@ -121,7 +148,13 @@ export function TreeRow({
     <View ref={view} {...onRightClick((point) => onMenu(entry, point))}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={entry.isLink ? t("states.link", { name: entry.name }) : entry.name}
+        accessibilityLabel={
+          chain
+            ? chain.map(({ name }) => name).join("/")
+            : entry.isLink
+              ? t("states.link", { name: entry.name })
+              : entry.name
+        }
         aria-selected={selected}
         aria-expanded={isDirectory ? expanded : undefined}
         // The list takes the focus as a whole and handles the keys.
@@ -161,7 +194,32 @@ export function TreeRow({
             opacity: git === "ignored" ? 0.6 : selected || git ? 1 : 0.76,
           }}
         >
-          {entry.name}
+          {chain
+            ? chain.map((part, index) => (
+                <Text key={part.path}>
+                  {index > 0 ? <Text style={{ color: colors.foregroundMuted }}>/</Text> : null}
+                  <Text
+                    {...onRightClick((point) => onMenu(part, point))}
+                    onPress={({ nativeEvent }) => onPress(entry, modifiersOf(nativeEvent))}
+                    // See above.
+                    onLongPress={
+                      Platform.OS === "web"
+                        ? undefined
+                        : ({ nativeEvent }) =>
+                            onMenu(part, { x: nativeEvent.pageX, y: nativeEvent.pageY })
+                    }
+                    style={
+                      // The menu can act on an outer folder.
+                      index < chain.length - 1 && selection.includes(part.path)
+                        ? { textDecorationLine: "underline" }
+                        : undefined
+                    }
+                  >
+                    {part.name}
+                  </Text>
+                </Text>
+              ))
+            : entry.name}
         </Text>
         {folder ? (
           <Text
@@ -221,10 +279,12 @@ function IndentGuides({ depth, color }: { depth: number; color: string }) {
 function NameInput({
   theme,
   edit,
+  prefix,
   onEnd,
 }: {
   theme: PluginWorkspacePanelProps["theme"];
   edit: PendingEdit;
+  prefix?: string;
   onEnd(name: string | null): void;
 }) {
   const { t } = useTranslation(messages);
@@ -233,6 +293,12 @@ function NameInput({
   const isDirectory =
     edit.type === "rename" ? edit.entry.kind === "directory" : edit.kind === "directory";
   const [name, setName] = useState(initialName);
+  // A new name mostly keeps the extension. What starts with a dot has none.
+  const dot = isDirectory ? -1 : initialName.lastIndexOf(".");
+  const [marked, setMarked] = useState<{ start: number; end: number } | undefined>({
+    start: 0,
+    end: dot > 0 ? dot : initialName.length,
+  });
   // Enter and Escape also blur the input; only the first of them counts.
   const ended = useRef(false);
   const end = (value: string | null) => {
@@ -247,9 +313,16 @@ function NameInput({
         size={ICON_SIZE}
         color={colors.foregroundMuted}
       />
+      {prefix ? (
+        <Text style={{ fontSize: theme.fontSize?.base ?? 14, color: colors.foregroundMuted }}>
+          {prefix}
+        </Text>
+      ) : null}
       <TextInput
         autoFocus
-        selectTextOnFocus
+        // Only at the start: a fixed selection would hold the cursor.
+        selection={marked}
+        onSelectionChange={() => setMarked(undefined)}
         autoCapitalize="none"
         autoCorrect={false}
         defaultValue={initialName}

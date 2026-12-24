@@ -17,14 +17,17 @@
     "cut": "切り取り",
     "copy": "コピー",
     "paste": "貼り付け",
-    "openInTerminal": "ターミナルで開く"
+    "openInTerminal": "ターミナルで開く",
+    "upload": "ファイルをアップロード",
+    "findInFolder": "このフォルダ内を検索",
+    "downloadTo": "フォルダにダウンロード..."
   },
   "toolbar": {
     "refresh": "ファイルを更新",
-    "hideHiddenFiles": "隠しファイルを非表示",
-    "showHiddenFiles": "隠しファイルを表示",
-    "collapseAll": "すべてのフォルダーを折りたたむ",
-    "search": "名前で検索"
+    "collapseAll": "すべてのフォルダを折りたたむ",
+    "search": "名前で検索",
+    "view": "表示オプション",
+    "searchContents": "ファイルの内容を検索"
   },
   "states": {
     "loading": "ファイルを読み込み中...",
@@ -49,7 +52,13 @@
     "linkMessage": "リンク「{{name}}」のみが削除され、リンク先は残ります。",
     "externalMessage": "この項目はプロジェクトの外にあります: {{path}}",
     "severalTitle": "{{total}} 個の項目を削除しますか？",
-    "severalMessage": "{{total}} 個の項目が完全に削除されます。リンクはリンクのみ削除されます。"
+    "severalMessage": "{{total}} 個の項目が完全に削除されます。リンクはリンクのみ削除されます。",
+    "trashMessage": "「{{name}}」をゴミ箱に移動します。",
+    "trashLinkMessage": "リンク「{{name}}」だけをゴミ箱に移動します。リンク先は残ります。",
+    "severalTrashMessage": "{{total}} 個の項目をゴミ箱に移動します。リンクはリンクだけを移動します。",
+    "trashConfirm": "ゴミ箱に移動",
+    "noTrash": "このディスクにはゴミ箱がありません。",
+    "noTrashFor": "次の項目はディスクにゴミ箱がないため、完全に削除されます: {{names}}"
   },
   "copied": {
     "path": "パスをコピーしました",
@@ -59,7 +68,47 @@
     "title": "移動しますか？",
     "message": "{{name}} を「{{folder}}」に移動しますか？",
     "confirm": "移動",
-    "projectFolder": "プロジェクトフォルダー",
+    "projectFolder": "プロジェクトフォルダ",
     "several": "{{total}} 個の項目"
+  },
+  "transfers": {
+    "uploading": "{{name}} をアップロード中",
+    "downloading": "{{name}} をダウンロード中",
+    "stop": "中止",
+    "failed": "{{name}}を保存できませんでした。",
+    "savedAsZip": "その場所には個別のファイルを置けなかったため、{{name}}をZIPファイルとして保存しました。",
+    "toDownloads": "ブラウザーではドロップした場所に保存できないため、{{name}}をダウンロードフォルダに保存します。",
+    "needsHelper": "{{name}}をダウンロードフォルダに保存します。ドロップした場所に保存するには、このコンピューターのホストにもこのバージョンのFiles+をインストールしてください。",
+    "saved": "{{name}}を保存しました",
+    "skipped": "保存できなかった項目: {{names}}",
+    "onClipboard": "{{name}}をほかのアプリに貼り付けられます",
+    "tooLargeForClipboard": "このコンピューターのクリップボードには大きすぎます。代わりにウィンドウの外へドラッグしてください。"
+  },
+  "view": {
+    "hidden": "隠しファイル",
+    "ignored": "Git 無視ファイル",
+    "compact": "単一フォルダを1行に",
+    "name": "名前順",
+    "modified": "更新日順",
+    "type": "種類順"
+  },
+  "search": {
+    "inFolder": "{{folder}} 内",
+    "everywhere": "プロジェクト全体を検索"
+  },
+  "undo": {
+    "create": "作成を取り消す",
+    "rename": "名前の変更を取り消す",
+    "move": "移動を取り消す",
+    "copy": "コピーを取り消す",
+    "delete": "削除を取り消す",
+    "done": "取り消しました",
+    "nothing": "取り消す操作がありません。",
+    "newer": "その間に別の変更がありました。もう一度お試しください。",
+    "missing": "「{{name}}」は元の場所にないため、取り消せません。",
+    "changed": "「{{name}}」はその後変更されたため、そのまま残しました。",
+    "taken": "「{{name}}」の場所に別の項目があるため、元に戻せません。",
+    "noFolder": "「{{name}}」のあったフォルダがないため、元に戻せません。",
+    "noTrash": "このディスクにはゴミ箱がないため、「{{name}}」をそのまま残しました。"
   }
 }

@@ -1,6 +1,7 @@
 import type { PluginClientContext } from "@getpaseo/plugin/client";
 import { FilesPanel } from "./client/files-panel";
 import { Guide, guideMessages } from "./client/guide";
+import { registerHelper } from "./client/helpers";
 import { messages } from "./client/messages";
 import { trackInputs } from "./client/web";
 
@@ -29,5 +30,6 @@ export default function contribute(client: PluginClientContext) {
     icon: "BookOpen",
     Component: Guide,
   });
-  return trackInputs();
+  const cleanups = [trackInputs(), registerHelper(client)];
+  return () => cleanups.forEach((cleanup) => cleanup());
 }

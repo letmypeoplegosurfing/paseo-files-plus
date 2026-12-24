@@ -17,14 +17,17 @@
     "cut": "剪切",
     "copy": "复制",
     "paste": "粘贴",
-    "openInTerminal": "在终端中打开"
+    "openInTerminal": "在终端中打开",
+    "upload": "上传文件",
+    "findInFolder": "在此文件夹中查找",
+    "downloadTo": "下载到文件夹..."
   },
   "toolbar": {
     "refresh": "刷新文件",
-    "hideHiddenFiles": "隐藏隐藏文件",
-    "showHiddenFiles": "显示隐藏文件",
     "collapseAll": "折叠所有文件夹",
-    "search": "按名称查找"
+    "search": "按名称查找",
+    "view": "显示选项",
+    "searchContents": "在文件中查找"
   },
   "states": {
     "loading": "正在加载文件...",
@@ -49,7 +52,13 @@
     "linkMessage": "仅删除链接“{{name}}”，其目标会保留。",
     "externalMessage": "此项目位于项目之外：{{path}}",
     "severalTitle": "删除 {{total}} 个项目？",
-    "severalMessage": "{{total}} 个项目将被永久删除。链接只会删除链接本身。"
+    "severalMessage": "{{total}} 个项目将被永久删除。链接只会删除链接本身。",
+    "trashMessage": "“{{name}}”将移到废纸篓。",
+    "trashLinkMessage": "仅将链接“{{name}}”移到废纸篓，其目标会保留。",
+    "severalTrashMessage": "{{total}} 个项目将移到废纸篓。对于链接，仅移动链接本身。",
+    "trashConfirm": "移到废纸篓",
+    "noTrash": "此磁盘没有废纸篓。",
+    "noTrashFor": "以下项目所在的磁盘没有废纸篓，将被永久删除：{{names}}"
   },
   "copied": {
     "path": "已复制路径",
@@ -61,5 +70,45 @@
     "confirm": "移动",
     "projectFolder": "项目文件夹",
     "several": "{{total}} 个项目"
+  },
+  "transfers": {
+    "uploading": "正在上传 {{name}}",
+    "downloading": "正在下载 {{name}}",
+    "stop": "停止",
+    "failed": "无法保存{{name}}。",
+    "savedAsZip": "无法在该位置放置单独的文件，因此已将{{name}}保存为 ZIP 文件。",
+    "toDownloads": "浏览器无法保存到拖放位置，因此{{name}}将保存到下载文件夹。",
+    "needsHelper": "{{name}}将保存到下载文件夹。要保存到拖放位置，请在这台电脑的主机上也安装此版本的 Files+。",
+    "saved": "已保存{{name}}",
+    "skipped": "无法保存以下项目：{{names}}",
+    "onClipboard": "现在可以在其他应用中粘贴{{name}}",
+    "tooLargeForClipboard": "内容过大，无法放入这台电脑的剪贴板。请改为拖到窗口外。"
+  },
+  "view": {
+    "hidden": "显示隐藏文件",
+    "ignored": "显示 Git 忽略的文件",
+    "compact": "合并单一文件夹",
+    "name": "按名称排序",
+    "modified": "按修改日期排序",
+    "type": "按类型排序"
+  },
+  "search": {
+    "inFolder": "在 {{folder}} 中",
+    "everywhere": "搜索整个项目"
+  },
+  "undo": {
+    "create": "撤销新建",
+    "rename": "撤销重命名",
+    "move": "撤销移动",
+    "copy": "撤销复制",
+    "delete": "撤销删除",
+    "done": "已撤销",
+    "nothing": "没有可撤销的操作。",
+    "newer": "期间有其他更改。请重试。",
+    "missing": "无法撤销：“{{name}}”已不在原来的位置。",
+    "changed": "“{{name}}”之后被更改过，因此予以保留。",
+    "taken": "无法放回“{{name}}”:该位置已有其他项目。",
+    "noFolder": "无法放回“{{name}}”:其文件夹已不存在。",
+    "noTrash": "此磁盘没有废纸篓，因此保留了“{{name}}”。"
   }
 }

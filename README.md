@@ -9,8 +9,10 @@ Your shared docs live outside the repository. An agent just touched five files. 
 - **Symlinks that lead outside the project just open.** Linked folders are marked and expand in place, and search looks inside them too.
 - **Drag a file into a chat or terminal** and its full path is inserted. Several files and folders work as well.
 - **Changes show up by themselves,** with Git states on files and folders, also for repositories inside the project.
-- **Find by name** across the whole project. A few letters of the path narrow it down.
+- **Find by name or inside files,** in the whole project or one folder.
 - **Move, copy, rename, duplicate** with the mouse, the menu or the keyboard. Nothing is overwritten.
+- **Take it back.** Deleted items go to the trash, and Command+Z undoes the last action.
+- **Exchange files with other apps** by drag and drop. Files and folders of a remote host land where you drop them too.
 
 ![The menu of a file](assets/menu.png)
 
