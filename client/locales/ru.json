@@ -1,0 +1,65 @@
+{
+  "open": "Открыть Files+",
+  "actions": {
+    "newFile": "Новый файл",
+    "newFolder": "Новая папка",
+    "collapseFolder": "Свернуть папку",
+    "openIn": "Открыть в {{target}}",
+    "openToSide": "Открыть сбоку",
+    "copyPath": "Копировать путь",
+    "copyRelativePath": "Копировать относительный путь",
+    "revealIn": "Показать в {{target}}",
+    "download": "Скачать",
+    "insertPath": "Вставить путь",
+    "rename": "Переименовать",
+    "duplicate": "Создать копию",
+    "delete": "Удалить",
+    "cut": "Вырезать",
+    "copy": "Копировать",
+    "paste": "Вставить",
+    "openInTerminal": "Открыть в терминале"
+  },
+  "toolbar": {
+    "refresh": "Обновить файлы",
+    "hideHiddenFiles": "Скрыть скрытые файлы",
+    "showHiddenFiles": "Показать скрытые файлы",
+    "collapseAll": "Свернуть все папки",
+    "search": "Найти по имени"
+  },
+  "states": {
+    "loading": "Загрузка файлов...",
+    "noFiles": "Нет файлов",
+    "noVisibleFiles": "Нет видимых файлов",
+    "brokenLink": "Объект, на который указывает ссылка, не найден",
+    "link": "{{name}}, ссылка",
+    "noMatches": "Нет подходящих файлов",
+    "moreMatches": "Есть ещё результаты. Уточните запрос."
+  },
+  "draft": {
+    "filePlaceholder": "Имя файла",
+    "folderPlaceholder": "Имя папки"
+  },
+  "confirmDelete": {
+    "fileTitle": "Удалить файл?",
+    "folderTitle": "Удалить папку?",
+    "message": "Элемент «{{name}}» будет удалён безвозвратно.",
+    "confirm": "Удалить",
+    "cancel": "Отмена",
+    "linkTitle": "Удалить ссылку?",
+    "linkMessage": "Будет удалена только ссылка «{{name}}». Сам объект сохранится.",
+    "externalMessage": "Этот элемент находится вне проекта: {{path}}",
+    "severalTitle": "Удалить элементы ({{total}})?",
+    "severalMessage": "Элементы ({{total}}) будут удалены безвозвратно. У ссылок удаляется только сама ссылка."
+  },
+  "copied": {
+    "path": "Путь скопирован",
+    "relativePath": "Относительный путь скопирован"
+  },
+  "confirmMove": {
+    "title": "Переместить?",
+    "message": "Переместить {{name}} в «{{folder}}»?",
+    "confirm": "Переместить",
+    "projectFolder": "папку проекта",
+    "several": "элементы ({{total}})"
+  }
+}

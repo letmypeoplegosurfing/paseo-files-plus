@@ -1,0 +1,65 @@
+{
+  "open": "Ouvrir Files+",
+  "actions": {
+    "newFile": "Nouveau fichier",
+    "newFolder": "Nouveau dossier",
+    "collapseFolder": "Replier le dossier",
+    "openIn": "Ouvrir dans {{target}}",
+    "openToSide": "Ouvrir sur le côté",
+    "copyPath": "Copier le chemin",
+    "copyRelativePath": "Copier le chemin relatif",
+    "revealIn": "Afficher dans {{target}}",
+    "download": "Télécharger",
+    "insertPath": "Insérer le chemin",
+    "rename": "Renommer",
+    "duplicate": "Dupliquer",
+    "delete": "Supprimer",
+    "cut": "Couper",
+    "copy": "Copier",
+    "paste": "Coller",
+    "openInTerminal": "Ouvrir dans le terminal"
+  },
+  "toolbar": {
+    "refresh": "Actualiser les fichiers",
+    "hideHiddenFiles": "Masquer les fichiers cachés",
+    "showHiddenFiles": "Afficher les fichiers cachés",
+    "collapseAll": "Réduire tous les dossiers",
+    "search": "Rechercher par nom"
+  },
+  "states": {
+    "loading": "Chargement des fichiers…",
+    "noFiles": "Aucun fichier",
+    "noVisibleFiles": "Aucun fichier visible",
+    "brokenLink": "La cible du lien est introuvable",
+    "link": "{{name}}, lien",
+    "noMatches": "Aucun fichier correspondant",
+    "moreMatches": "Il y a d’autres résultats. Précisez la recherche."
+  },
+  "draft": {
+    "filePlaceholder": "Nom du fichier",
+    "folderPlaceholder": "Nom du dossier"
+  },
+  "confirmDelete": {
+    "fileTitle": "Supprimer le fichier ?",
+    "folderTitle": "Supprimer le dossier ?",
+    "message": "« {{name}} » sera définitivement supprimé.",
+    "confirm": "Supprimer",
+    "cancel": "Annuler",
+    "linkTitle": "Supprimer le lien ?",
+    "linkMessage": "Seul le lien « {{name}} » sera supprimé. Sa cible est conservée.",
+    "externalMessage": "Cet élément est en dehors du projet : {{path}}",
+    "severalTitle": "Supprimer {{total}} éléments ?",
+    "severalMessage": "{{total}} éléments seront supprimés définitivement. Pour les liens, seul le lien est supprimé."
+  },
+  "copied": {
+    "path": "Chemin copié",
+    "relativePath": "Chemin relatif copié"
+  },
+  "confirmMove": {
+    "title": "Déplacer ?",
+    "message": "Déplacer {{name}} vers « {{folder}} » ?",
+    "confirm": "Déplacer",
+    "projectFolder": "dossier du projet",
+    "several": "{{total}} éléments"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "open": "Abrir Files+",
+  "actions": {
+    "newFile": "Novo arquivo",
+    "newFolder": "Nova pasta",
+    "collapseFolder": "Recolher pasta",
+    "openIn": "Abrir no {{target}}",
+    "openToSide": "Abrir ao lado",
+    "copyPath": "Copiar caminho",
+    "copyRelativePath": "Copiar caminho relativo",
+    "revealIn": "Mostrar no {{target}}",
+    "download": "Baixar",
+    "insertPath": "Inserir caminho",
+    "rename": "Renomear",
+    "duplicate": "Duplicar",
+    "delete": "Excluir",
+    "cut": "Recortar",
+    "copy": "Copiar",
+    "paste": "Colar",
+    "openInTerminal": "Abrir no terminal"
+  },
+  "toolbar": {
+    "refresh": "Atualizar arquivos",
+    "hideHiddenFiles": "Ocultar arquivos ocultos",
+    "showHiddenFiles": "Mostrar arquivos ocultos",
+    "collapseAll": "Recolher todas as pastas",
+    "search": "Buscar por nome"
+  },
+  "states": {
+    "loading": "Carregando arquivos...",
+    "noFiles": "Nenhum arquivo",
+    "noVisibleFiles": "Nenhum arquivo visível",
+    "brokenLink": "O destino do link não foi encontrado",
+    "link": "{{name}}, link",
+    "noMatches": "Nenhum arquivo correspondente",
+    "moreMatches": "Há mais resultados. Refine a busca."
+  },
+  "draft": {
+    "filePlaceholder": "Nome do arquivo",
+    "folderPlaceholder": "Nome da pasta"
+  },
+  "confirmDelete": {
+    "fileTitle": "Excluir arquivo?",
+    "folderTitle": "Excluir pasta?",
+    "message": "\"{{name}}\" será excluído permanentemente.",
+    "confirm": "Excluir",
+    "cancel": "Cancelar",
+    "linkTitle": "Excluir link?",
+    "linkMessage": "Somente o link \"{{name}}\" será excluído. O destino será mantido.",
+    "externalMessage": "Este item está fora do projeto: {{path}}",
+    "severalTitle": "Excluir {{total}} itens?",
+    "severalMessage": "{{total}} itens serão excluídos permanentemente. Dos links, só o link é excluído."
+  },
+  "copied": {
+    "path": "Caminho copiado",
+    "relativePath": "Caminho relativo copiado"
+  },
+  "confirmMove": {
+    "title": "Mover?",
+    "message": "Mover {{name}} para \"{{folder}}\"?",
+    "confirm": "Mover",
+    "projectFolder": "pasta do projeto",
+    "several": "{{total}} itens"
+  }
+}

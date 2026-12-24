@@ -1,0 +1,65 @@
+{
+  "open": "Abrir Files+",
+  "actions": {
+    "newFile": "Nuevo archivo",
+    "newFolder": "Nueva carpeta",
+    "collapseFolder": "Contraer carpeta",
+    "openIn": "Abrir en {{target}}",
+    "openToSide": "Abrir al lado",
+    "copyPath": "Copiar ruta",
+    "copyRelativePath": "Copiar ruta relativa",
+    "revealIn": "Mostrar en {{target}}",
+    "download": "Descargar",
+    "insertPath": "Insertar ruta",
+    "rename": "Renombrar",
+    "duplicate": "Duplicar",
+    "delete": "Eliminar",
+    "cut": "Cortar",
+    "copy": "Copiar",
+    "paste": "Pegar",
+    "openInTerminal": "Abrir en la terminal"
+  },
+  "toolbar": {
+    "refresh": "Actualizar archivos",
+    "hideHiddenFiles": "Ocultar archivos ocultos",
+    "showHiddenFiles": "Mostrar archivos ocultos",
+    "collapseAll": "Contraer todas las carpetas",
+    "search": "Buscar por nombre"
+  },
+  "states": {
+    "loading": "Cargando archivos...",
+    "noFiles": "Sin archivos",
+    "noVisibleFiles": "No hay archivos visibles",
+    "brokenLink": "No se encontró el destino del enlace",
+    "link": "{{name}}, enlace",
+    "noMatches": "No hay archivos coincidentes",
+    "moreMatches": "Hay más resultados. Precisa la búsqueda."
+  },
+  "draft": {
+    "filePlaceholder": "Nombre del archivo",
+    "folderPlaceholder": "Nombre de la carpeta"
+  },
+  "confirmDelete": {
+    "fileTitle": "¿Eliminar archivo?",
+    "folderTitle": "¿Eliminar carpeta?",
+    "message": "\"{{name}}\" se eliminará permanentemente.",
+    "confirm": "Eliminar",
+    "cancel": "Cancelar",
+    "linkTitle": "¿Eliminar enlace?",
+    "linkMessage": "Solo se eliminará el enlace \"{{name}}\". Su destino se conserva.",
+    "externalMessage": "Este elemento está fuera del proyecto: {{path}}",
+    "severalTitle": "¿Eliminar {{total}} elementos?",
+    "severalMessage": "Se eliminarán {{total}} elementos de forma permanente. De los enlaces solo se elimina el enlace."
+  },
+  "copied": {
+    "path": "Ruta copiada",
+    "relativePath": "Ruta relativa copiada"
+  },
+  "confirmMove": {
+    "title": "¿Mover?",
+    "message": "¿Mover {{name}} a \"{{folder}}\"?",
+    "confirm": "Mover",
+    "projectFolder": "carpeta del proyecto",
+    "several": "{{total}} elementos"
+  }
+}

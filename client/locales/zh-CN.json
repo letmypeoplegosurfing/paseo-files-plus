@@ -1,0 +1,65 @@
+{
+  "open": "打开 Files+",
+  "actions": {
+    "newFile": "新建文件",
+    "newFolder": "新建文件夹",
+    "collapseFolder": "折叠文件夹",
+    "openIn": "在 {{target}} 中打开",
+    "openToSide": "在侧边打开",
+    "copyPath": "复制路径",
+    "copyRelativePath": "复制相对路径",
+    "revealIn": "在 {{target}} 中显示",
+    "download": "下载",
+    "insertPath": "插入路径",
+    "rename": "重命名",
+    "duplicate": "复制",
+    "delete": "删除",
+    "cut": "剪切",
+    "copy": "复制",
+    "paste": "粘贴",
+    "openInTerminal": "在终端中打开"
+  },
+  "toolbar": {
+    "refresh": "刷新文件",
+    "hideHiddenFiles": "隐藏隐藏文件",
+    "showHiddenFiles": "显示隐藏文件",
+    "collapseAll": "折叠所有文件夹",
+    "search": "按名称查找"
+  },
+  "states": {
+    "loading": "正在加载文件...",
+    "noFiles": "没有文件",
+    "noVisibleFiles": "没有可见文件",
+    "brokenLink": "找不到链接指向的目标",
+    "link": "{{name}}，链接",
+    "noMatches": "没有匹配的文件",
+    "moreMatches": "还有更多结果，请细化搜索。"
+  },
+  "draft": {
+    "filePlaceholder": "文件名",
+    "folderPlaceholder": "文件夹名称"
+  },
+  "confirmDelete": {
+    "fileTitle": "删除文件？",
+    "folderTitle": "删除文件夹？",
+    "message": "“{{name}}”将被永久删除。",
+    "confirm": "删除",
+    "cancel": "取消",
+    "linkTitle": "删除链接？",
+    "linkMessage": "仅删除链接“{{name}}”，其目标会保留。",
+    "externalMessage": "此项目位于项目之外：{{path}}",
+    "severalTitle": "删除 {{total}} 个项目？",
+    "severalMessage": "{{total}} 个项目将被永久删除。链接只会删除链接本身。"
+  },
+  "copied": {
+    "path": "已复制路径",
+    "relativePath": "已复制相对路径"
+  },
+  "confirmMove": {
+    "title": "要移动吗？",
+    "message": "将 {{name}} 移动到“{{folder}}”？",
+    "confirm": "移动",
+    "projectFolder": "项目文件夹",
+    "several": "{{total}} 个项目"
+  }
+}

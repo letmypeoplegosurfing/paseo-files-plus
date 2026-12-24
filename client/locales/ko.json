@@ -1,0 +1,65 @@
+{
+  "open": "Files+ 열기",
+  "actions": {
+    "newFile": "새 파일",
+    "newFolder": "새 폴더",
+    "collapseFolder": "폴더 접기",
+    "openIn": "{{target}}에서 열기",
+    "openToSide": "옆에 열기",
+    "copyPath": "경로 복사",
+    "copyRelativePath": "상대 경로 복사",
+    "revealIn": "{{target}}에서 보기",
+    "download": "다운로드",
+    "insertPath": "경로 넣기",
+    "rename": "이름 바꾸기",
+    "duplicate": "복제",
+    "delete": "삭제",
+    "cut": "잘라내기",
+    "copy": "복사",
+    "paste": "붙여넣기",
+    "openInTerminal": "터미널에서 열기"
+  },
+  "toolbar": {
+    "refresh": "파일 새로고침",
+    "hideHiddenFiles": "숨겨진 파일 숨기기",
+    "showHiddenFiles": "숨겨진 파일 표시",
+    "collapseAll": "모든 폴더 접기",
+    "search": "이름으로 찾기"
+  },
+  "states": {
+    "loading": "파일 불러오는 중...",
+    "noFiles": "파일 없음",
+    "noVisibleFiles": "표시되는 파일이 없습니다.",
+    "brokenLink": "링크가 가리키는 대상을 찾을 수 없습니다",
+    "link": "{{name}}, 링크",
+    "noMatches": "일치하는 파일이 없습니다",
+    "moreMatches": "결과가 더 있습니다. 검색어를 구체적으로 입력하세요."
+  },
+  "draft": {
+    "filePlaceholder": "파일 이름",
+    "folderPlaceholder": "폴더 이름"
+  },
+  "confirmDelete": {
+    "fileTitle": "파일을 삭제할까요?",
+    "folderTitle": "폴더를 삭제할까요?",
+    "message": "\"{{name}}\"이(가) 영구적으로 삭제됩니다.",
+    "confirm": "삭제",
+    "cancel": "취소",
+    "linkTitle": "링크를 삭제할까요?",
+    "linkMessage": "\"{{name}}\" 링크만 삭제되며 원본은 유지됩니다.",
+    "externalMessage": "이 항목은 프로젝트 외부에 있습니다: {{path}}",
+    "severalTitle": "{{total}}개 항목을 삭제할까요?",
+    "severalMessage": "{{total}}개 항목이 영구적으로 삭제됩니다. 링크는 링크만 삭제됩니다."
+  },
+  "copied": {
+    "path": "경로를 복사했습니다",
+    "relativePath": "상대 경로를 복사했습니다"
+  },
+  "confirmMove": {
+    "title": "이동할까요?",
+    "message": "{{name}} 항목을 \"{{folder}}\"(으)로 이동할까요?",
+    "confirm": "이동",
+    "projectFolder": "프로젝트 폴더",
+    "several": "{{total}}개"
+  }
+}

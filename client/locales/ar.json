@@ -1,0 +1,65 @@
+{
+  "open": "فتح Files+",
+  "actions": {
+    "newFile": "ملف جديد",
+    "newFolder": "مجلد جديد",
+    "collapseFolder": "طي المجلد",
+    "openIn": "فتح في {{target}}",
+    "openToSide": "فتح إلى الجانب",
+    "copyPath": "نسخ المسار",
+    "copyRelativePath": "نسخ المسار النسبي",
+    "revealIn": "إظهار في {{target}}",
+    "download": "تحميل",
+    "insertPath": "إدراج المسار",
+    "rename": "إعادة تسمية",
+    "duplicate": "تكرار",
+    "delete": "حذف",
+    "cut": "قص",
+    "copy": "نسخ",
+    "paste": "لصق",
+    "openInTerminal": "فتح في الطرفية"
+  },
+  "toolbar": {
+    "refresh": "تحديث الملفات",
+    "hideHiddenFiles": "إخفاء الملفات المخفية",
+    "showHiddenFiles": "إظهار الملفات المخفية",
+    "collapseAll": "طي كل المجلدات",
+    "search": "البحث بالاسم"
+  },
+  "states": {
+    "loading": "جارٍ تحميل الملفات...",
+    "noFiles": "لا توجد ملفات",
+    "noVisibleFiles": "لا توجد ملفات مرئية",
+    "brokenLink": "تعذر العثور على هدف الرابط",
+    "link": "{{name}}، رابط",
+    "noMatches": "لا توجد ملفات مطابقة",
+    "moreMatches": "توجد نتائج أخرى. حدّد البحث أكثر."
+  },
+  "draft": {
+    "filePlaceholder": "اسم الملف",
+    "folderPlaceholder": "اسم المجلد"
+  },
+  "confirmDelete": {
+    "fileTitle": "حذف الملف؟",
+    "folderTitle": "حذف المجلد؟",
+    "message": "سيتم حذف \"{{name}}\" نهائيًا.",
+    "confirm": "حذف",
+    "cancel": "إلغاء",
+    "linkTitle": "حذف الرابط؟",
+    "linkMessage": "سيتم حذف الرابط \"{{name}}\" فقط، وسيبقى هدفه.",
+    "externalMessage": "هذا العنصر خارج المشروع: {{path}}",
+    "severalTitle": "حذف {{total}} من العناصر؟",
+    "severalMessage": "سيتم حذف {{total}} من العناصر نهائيًا. بالنسبة للروابط يُحذف الرابط فقط."
+  },
+  "copied": {
+    "path": "تم نسخ المسار",
+    "relativePath": "تم نسخ المسار النسبي"
+  },
+  "confirmMove": {
+    "title": "نقل؟",
+    "message": "نقل {{name}} إلى \"{{folder}}\"؟",
+    "confirm": "نقل",
+    "projectFolder": "مجلد المشروع",
+    "several": "{{total}} من العناصر"
+  }
+}

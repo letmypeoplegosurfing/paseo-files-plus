@@ -1,0 +1,65 @@
+{
+  "open": "Open Files+",
+  "actions": {
+    "newFile": "New file",
+    "newFolder": "New folder",
+    "collapseFolder": "Collapse folder",
+    "openIn": "Open in {{target}}",
+    "openToSide": "Open to the side",
+    "copyPath": "Copy path",
+    "copyRelativePath": "Copy relative path",
+    "revealIn": "Reveal in {{target}}",
+    "download": "Download",
+    "insertPath": "Insert path",
+    "rename": "Rename",
+    "duplicate": "Duplicate",
+    "delete": "Delete",
+    "cut": "Cut",
+    "copy": "Copy",
+    "paste": "Paste",
+    "openInTerminal": "Open in terminal"
+  },
+  "toolbar": {
+    "refresh": "Refresh files",
+    "hideHiddenFiles": "Hide hidden files",
+    "showHiddenFiles": "Show hidden files",
+    "collapseAll": "Collapse all folders",
+    "search": "Find by name"
+  },
+  "states": {
+    "loading": "Loading files...",
+    "noFiles": "No files",
+    "noVisibleFiles": "No visible files",
+    "brokenLink": "The link's target could not be found",
+    "link": "{{name}}, link",
+    "noMatches": "No matching files",
+    "moreMatches": "More results exist. Refine the search."
+  },
+  "draft": {
+    "filePlaceholder": "File name",
+    "folderPlaceholder": "Folder name"
+  },
+  "confirmDelete": {
+    "fileTitle": "Delete file?",
+    "folderTitle": "Delete folder?",
+    "message": "\"{{name}}\" will be permanently deleted.",
+    "confirm": "Delete",
+    "cancel": "Cancel",
+    "linkTitle": "Delete link?",
+    "linkMessage": "Only the link \"{{name}}\" is deleted. Its target is kept.",
+    "externalMessage": "This item is outside the project: {{path}}",
+    "severalTitle": "Delete {{total}} items?",
+    "severalMessage": "{{total}} items will be permanently deleted. For links, only the link is deleted."
+  },
+  "copied": {
+    "path": "Path copied",
+    "relativePath": "Relative path copied"
+  },
+  "confirmMove": {
+    "title": "Move?",
+    "message": "Move {{name}} to \"{{folder}}\"?",
+    "confirm": "Move",
+    "projectFolder": "project folder",
+    "several": "{{total}} items"
+  }
+}
