@@ -175,6 +175,7 @@ export function TreeRow({
           dropTarget
             ? {
                 backgroundColor: colors.surface2,
+                outlineStyle: "solid",
                 outlineWidth: 1,
                 outlineOffset: -1,
                 outlineColor: colors.accent,

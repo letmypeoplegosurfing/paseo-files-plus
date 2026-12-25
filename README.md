@@ -1,22 +1,18 @@
 # Files+
 
-**Find it, see what changed, drop it into the chat.** Files+ is the file tree for the Explorer of [Paseo](https://paseo.sh) that keeps up with your agents.
+**Drag it in. Drag it out. Take it back.** Files+ is the file tree for the Explorer of [Paseo](https://paseo.sh) that also opens what lives outside your project.
 
-![Files+ with a symlink to a folder outside the project expanded](assets/files-plus.png)
+![The Files+ tree with document icons, Git states and a linked folder](assets/files-plus.png)
 
-Your shared docs live outside the repository. An agent just touched five files. You need one path in the prompt. Files+ handles all three without leaving the tree.
+- **Drag files anywhere.** From the Finder into the tree, from the tree to your desktop, or into a chat as a path. On a Mac, folders of a remote host land where you drop them, as folders and not as a ZIP file.
+- **Go beyond the project.** Symlinks that lead outside are marked, expand in place, and are searched too.
+- **Take it back.** ⌘Z undoes creating, renaming, moving, copying and deleting. Nothing is overwritten.
+- **Find it.** By name or inside files, straight to the right line.
+- **See what changed.** Your agents' work appears by itself, with Git states.
 
-- **Symlinks that lead outside the project just open.** Linked folders are marked and expand in place, and search looks inside them too.
-- **Drag a file into a chat or terminal** and its full path is inserted. Several files and folders work as well.
-- **Changes show up by themselves,** with Git states on files and folders, also for repositories inside the project.
-- **Find by name or inside files,** in the whole project or one folder.
-- **Move, copy, rename, duplicate** with the mouse, the menu or the keyboard. Nothing is overwritten.
-- **Take it back.** Deleted items go to the trash, and Command+Z undoes the last action.
-- **Exchange files with other apps** by drag and drop. Files and folders of a remote host land where you drop them too.
+![Files being copied into a folder of the tree](assets/drop.png)
 
-![The menu of a file](assets/menu.png)
-
-Everything it does, and its limits: [OVERVIEW.md](OVERVIEW.md).
+Every feature, key and limit: [Files+ in detail](docs/DETAILS.md).
 
 ## Install
 

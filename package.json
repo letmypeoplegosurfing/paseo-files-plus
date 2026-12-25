@@ -6,6 +6,7 @@
     "paseo-plugin.json",
     "OVERVIEW.md",
     "OVERVIEW.*.md",
+    "docs/",
     "index.client.ts",
     "index.client.tsx",
     "index.server.ts",
