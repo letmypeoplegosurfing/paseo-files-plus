@@ -4,7 +4,8 @@
     "newFile": "新建文件",
     "newFolder": "新建文件夹",
     "collapseFolder": "折叠文件夹",
-    "openIn": "在 {{target}} 中打开",
+    "openDefault": "用默认应用打开",
+    "openWith": "打开方式",
     "openToSide": "在侧边打开",
     "copyPath": "复制路径",
     "copyRelativePath": "复制相对路径",
@@ -21,6 +22,14 @@
     "upload": "上传文件",
     "findInFolder": "在此文件夹中查找",
     "downloadTo": "下载到文件夹..."
+  },
+  "openWith": {
+    "assigned": "指定的查看器",
+    "paseo": "Paseo 自带查看器",
+    "default": "默认",
+    "other": "其他...",
+    "terminal": "Paseo 终端",
+    "loading": "正在加载..."
   },
   "toolbar": {
     "refresh": "刷新文件",

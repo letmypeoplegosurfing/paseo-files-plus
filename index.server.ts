@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { PluginServerContext } from "@getpaseo/plugin/server";
+import { appsFor, openInApp } from "./server/apps";
 import {
   createEntry,
   deleteEntries,
@@ -15,7 +16,7 @@ import { gitStates } from "./server/git";
 import { History } from "./server/history";
 import { Imports } from "./server/imports";
 import { listDirectory, withTimeout } from "./server/list-directory";
-import { resolveEntry } from "./server/paths";
+import { resolveBelow, resolveEntry } from "./server/paths";
 import { search, searchContents } from "./server/search";
 import { canTrash } from "./server/trash";
 import { watch } from "./server/watch";
@@ -36,7 +37,9 @@ import {
   gitStatusRpc,
   importEntryRpc,
   lastActionRpc,
+  listAppsRpc,
   listDirectoryRpc,
+  openInAppRpc,
   readClipboardRpc,
   readExportRpc,
   renameEntryRpc,
@@ -82,6 +85,13 @@ export default function contribute(server: PluginServerContext) {
   server.handle(duplicateEntryRpc, async ({ workspaceId, path }, { paseo }) => {
     const root = await rootOf(paseo, workspaceId);
     return { entry: await duplicateEntry(root, path, history.recorder(root, "copy")) };
+  });
+  server.handle(listAppsRpc, async ({ workspaceId, path }, { paseo }) => ({
+    apps: await withTimeout(appsFor(resolveBelow(await rootOf(paseo, workspaceId), path))),
+  }));
+  server.handle(openInAppRpc, async ({ workspaceId, path, app, pick }, { paseo }) => {
+    await openInApp(resolveBelow(await rootOf(paseo, workspaceId), path), app, pick);
+    return {};
   });
   server.handle(checkTrashRpc, async ({ workspaceId, paths }, { paseo }) => {
     const root = await rootOf(paseo, workspaceId);

@@ -52,6 +52,30 @@ export const duplicateEntryRpc = defineRpc({
   output: oneEntry,
 });
 
+const appSchema = z.object({
+  path: z.string(),
+  name: z.string(),
+  /** A data address. */
+  icon: z.string(),
+  isDefault: z.boolean(),
+});
+
+export type App = z.infer<typeof appSchema>;
+
+/** The apps of the host's computer that can open an entry. An empty path is the project folder. */
+export const listAppsRpc = defineRpc({
+  name: "apps.list",
+  input: target,
+  output: z.object({ apps: z.array(appSchema) }),
+});
+
+/** Opens an entry on the host's computer, without an app in the default one. */
+export const openInAppRpc = defineRpc({
+  name: "apps.open",
+  input: target.extend({ app: z.string().nullable(), pick: z.boolean() }),
+  output: z.object({}),
+});
+
 /** Whether each of the entries can go to the trash. */
 export const checkTrashRpc = defineRpc({
   name: "trash.check",

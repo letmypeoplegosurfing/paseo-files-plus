@@ -7,13 +7,18 @@ interface OpenTarget {
   id: string;
   label: string;
   kind: "editor" | "file-manager";
+  icon?: { kind: string; dataUrl?: string };
 }
 
 /** The parts of the desktop app's bridge used here. Not a public API, so every part may be absent. */
 interface DesktopBridge {
   invoke?(command: string): Promise<unknown>;
   dialog?: {
-    open?(options: { directory: true; createDirectory: true }): Promise<string | null>;
+    open?(
+      options:
+        | { directory: true; createDirectory: true }
+        | { defaultPath: string; filters: { name: string; extensions: string[] }[] },
+    ): Promise<string | null>;
   };
   webUtils?: { getPathForFile?(file: Blob): string };
   editor?: {
@@ -62,6 +67,7 @@ export interface PickedFile {
 interface WebGlobals {
   paseoDesktop?: DesktopBridge;
   showDirectoryPicker?(options: { mode: "readwrite" }): Promise<PickedFolder>;
+  navigator: { platform: string };
   crypto: { getRandomValues(bytes: Uint8Array): Uint8Array };
   screenX: number;
   screenY: number;
@@ -79,7 +85,15 @@ const web = Platform.OS === "web" ? (globalThis as unknown as WebGlobals) : null
 
 export interface DesktopActions {
   fileManager: { label: string; reveal(root: string, path: string): Promise<void> } | null;
-  editor: { label: string; openFolder(path: string): Promise<void> } | null;
+  /** The one used last in Paseo's own "Open in" button comes first. */
+  editors: Editor[];
+}
+
+export interface Editor {
+  label: string;
+  icon: string | null;
+  /** Opens a file in the window of its project. */
+  open(root: string, file?: string): Promise<void>;
 }
 
 const NO_HOST_MS = 10_000;
@@ -117,6 +131,19 @@ export const pickFolderPath = web?.paseoDesktop?.dialog?.open
       (await web.paseoDesktop?.dialog?.open?.({ directory: true, createDirectory: true })) ?? null
   : null;
 
+/** Lets the user pick one of the apps of a Mac. */
+export const pickApp =
+  web?.paseoDesktop?.dialog?.open && /Mac/.test(web.navigator.platform)
+    ? async (label: string) =>
+        (await web.paseoDesktop?.dialog?.open?.({
+          defaultPath: "/Applications",
+          filters: [{ name: label, extensions: ["app"] }],
+        })) ?? null
+    : null;
+
+/** Windows shows its own list of apps. */
+export const hasAppDialog = /Win/.test(web?.navigator.platform ?? "");
+
 /** The same in a browser. The desktop app has this too, but does not let it write. */
 export const pickFolder =
   web?.showDirectoryPicker && !isDesktopApp
@@ -144,7 +171,6 @@ export async function loadDesktopActions(input: {
   const fileManager = targets.find((target) => target.kind === "file-manager");
   const editors = targets.filter((target) => target.kind === "editor");
   const preferred = preferredEditorId(input);
-  const editor = editors.find((target) => target.id === preferred) ?? editors[0];
   return {
     fileManager: fileManager
       ? {
@@ -153,12 +179,13 @@ export async function loadDesktopActions(input: {
             openTarget({ editorId: fileManager.id, workspacePath: root, filePath: path }),
         }
       : null,
-    editor: editor
-      ? {
-          label: editor.label,
-          openFolder: (path) => openTarget({ editorId: editor.id, workspacePath: path }),
-        }
-      : null,
+    editors: [...editors]
+      .sort((a, b) => Number(b.id === preferred) - Number(a.id === preferred))
+      .map(({ id, label, icon }) => ({
+        label,
+        icon: icon?.dataUrl ?? null,
+        open: (root, file) => openTarget({ editorId: id, workspacePath: root, filePath: file }),
+      })),
   };
 }
 

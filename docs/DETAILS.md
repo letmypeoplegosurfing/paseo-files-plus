@@ -19,7 +19,7 @@ What it adds:
 - While you drag, a closed folder opens when you stay on it for half a second.
 - The view options sort by name, date or type, and show or hide hidden files and what Git ignores. Compact folders puts a folder that holds only another folder on one line with it.
 - Select several items with Command (Control) or Shift and click.
-- Open a folder in a terminal.
+- "Open in default app" opens a file as a double click in the file manager would. "Open with" has the viewer assigned in Paseo, Paseo's own viewer, the other apps for the file, your editors, a terminal of Paseo in its folder, and "Other..." for any app.
 - A menu for the project folder, by a right click on the empty area.
 - Symlinks to files and folders outside the project are shown with a mark, and linked folders expand in place.
 
@@ -41,7 +41,7 @@ Undo takes back the last action in the project folder, from any device. It never
 
 Deleting a link removes only the link. Deleting an item inside a linked folder deletes the real item, and the dialog shows where it is.
 
-"Insert path" writes the full path into the chat or terminal on screen. If there are several, it uses the one you used last. In the desktop app on the same computer as the host, the menu also opens folders in your editor and reveals items in the file manager.
+"Insert path" writes the full path into the chat or terminal on screen. If there are several, it uses the one you used last. In the desktop app on the same computer as the host, the menu also reveals items in the file manager and opens them in apps. The list of apps comes from macOS, through `osascript`; on Linux and Windows there are the default app and your editors, and on Windows also its own dialog. For a remote host, there are only the viewers and the terminal of Paseo.
 
 On phones, press and hold an item for the menu. The view options in the toolbar also offer undo. Drag and drop and keys are not available there, and the phone app has no upload or download. In a phone's browser, upload and download work, but Safari on the iPhone does not open the menu of an item.
 

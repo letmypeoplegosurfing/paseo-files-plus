@@ -4,7 +4,8 @@
     "newFile": "Novo arquivo",
     "newFolder": "Nova pasta",
     "collapseFolder": "Recolher pasta",
-    "openIn": "Abrir no {{target}}",
+    "openDefault": "Abrir no app padrão",
+    "openWith": "Abrir com",
     "openToSide": "Abrir ao lado",
     "copyPath": "Copiar caminho",
     "copyRelativePath": "Copiar caminho relativo",
@@ -21,6 +22,14 @@
     "upload": "Enviar arquivos",
     "findInFolder": "Buscar nesta pasta",
     "downloadTo": "Baixar para uma pasta..."
+  },
+  "openWith": {
+    "assigned": "Visualizador definido",
+    "paseo": "Visualizador do Paseo",
+    "default": "padrão",
+    "other": "Outro...",
+    "terminal": "Terminal do Paseo",
+    "loading": "Carregando..."
   },
   "toolbar": {
     "refresh": "Atualizar arquivos",

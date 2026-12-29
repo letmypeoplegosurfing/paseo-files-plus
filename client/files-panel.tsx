@@ -1,4 +1,5 @@
 import {
+  type PluginTabPlacement,
   type PluginWorkspaceLayoutState,
   type PluginWorkspacePanelProps,
   useComposers,
@@ -30,6 +31,8 @@ import {
   gitStatusRpc,
   importEntryRpc,
   lastActionRpc,
+  listAppsRpc,
+  openInAppRpc,
   listDirectoryRpc,
   readClipboardRpc,
   renameEntryRpc,
@@ -77,7 +80,10 @@ import {
   type DroppedItem,
   type KeyPress,
   isDesktopApp,
+  type Editor,
+  hasAppDialog,
   loadDesktopActions,
+  pickApp,
   onKeys,
   onRightClick,
   pickFiles,
@@ -96,6 +102,10 @@ const stateSchema = z.object({
   sort: sortOrderSchema.default("name"),
 });
 const defaultState = stateSchema.parse({ expanded: [], hideHidden: false });
+
+/** Neither text nor one of the images that Paseo can show without a plugin. */
+const NOT_IN_PASEO =
+  /\.(?:do[ct][xm]?|od[tsp]|pages|numbers|key|hw[pt]x?|pdf|xl[st][xmb]?|pp[ts][xm]?|pot[xm]?|epub|msg|psd|ai|avif|bmp|hei[cf]|ico|tiff?|zip|7z|rar|egg|alz|jar|[gbx]z2?|t[gbx]z|tar|dmg|exe|dll|so|dylib|wasm|sqlite|db|[ot]tf|woff2?|mp[34]|m4[av]|wav|flac|ogg|aac|mov|mkv|avi|webm)$/i;
 
 const GIT_REFRESH_MS = 15_000;
 const SEARCH_DELAY_MS = 250;
@@ -123,6 +133,8 @@ export function FilesPanel({ theme, layout, host, workspaceId, tab }: PluginWork
   const duplicateEntry = useRpc(duplicateEntryRpc);
   const checkTrash = useRpc(checkTrashRpc);
   const deleteEntries = useRpc(deleteEntriesRpc);
+  const listApps = useRpc(listAppsRpc);
+  const openInApp = useRpc(openInAppRpc);
   const lastAction = useRpc(lastActionRpc);
   const undoAction = useRpc(undoRpc);
   const importEntry = useRpc(importEntryRpc);
@@ -163,6 +175,16 @@ export function FilesPanel({ theme, layout, host, workspaceId, tab }: PluginWork
     on: Entry | "project" | "view";
     point: { x: number; y: number };
   } | null>(null);
+  /** What the open menu can be opened with. Asked for at once, so that it is there for "Open with". */
+  const openable =
+    menu?.on === "project" ? "" : typeof menu?.on === "object" ? menu.on.path : null;
+  const { data: apps, isLoading: isLoadingApps } = useQuery({
+    queryKey: ["apps", workspaceId, openable],
+    queryFn: async () => (await listApps({ workspaceId, path: openable ?? "" })).apps,
+    enabled: isLocal && openable !== null,
+    staleTime: 60_000,
+    retry: false,
+  });
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
   const [clipboard, setClipboard] = useState<{ mode: "move" | "copy"; paths: string[] } | null>(
     null,
@@ -376,6 +398,25 @@ export function FilesPanel({ theme, layout, host, workspaceId, tab }: PluginWork
       },
       { placement: { type: placement } },
     );
+
+  /** Opens a file in the viewer that the user chose for its type in Paseo, or lets Paseo ask. */
+  const openInAssigned = (entry: Entry) => {
+    const { panes, tabs } = workspaceLayout.get();
+    const path = entry.externalPath ?? entry.path;
+    const open = tabs.find((tab) => tab.panelId === "paseo/file" && tab.params.path === path);
+    // A tab keeps the viewer that was chosen in it, so another one takes its place.
+    if (!open || open.modified) return openFile(entry);
+    const pane = panes.find(({ id }) => id === open.paneId);
+    const placement: PluginTabPlacement =
+      pane?.kind === "explorer"
+        ? { type: "explorer" }
+        : pane
+          ? { type: "pane", paneId: pane.id }
+          : { type: "focused" };
+    const target = { panelId: "paseo/file", params: { path } };
+    const next = workspaceLayout.open(target, { placement, intent: "new" });
+    if (next.tabId !== open.id) workspaceLayout.close(open.id);
+  };
 
   const activate = (entry: Entry) => {
     if (entry.kind === "broken") return toast.error(t("states.brokenLink"));
@@ -997,6 +1038,104 @@ export function FilesPanel({ theme, layout, host, workspaceId, tab }: PluginWork
     );
   };
 
+  /** Plugins cannot read Paseo's list of viewers. These two are what they can ask for. */
+  const viewerItems = (entry: Entry): MenuItem[] => [
+    ...item(true, "viewers", "Eye", t("openWith.assigned"), () =>
+      void attempt(async () => openInAssigned(entry)),
+    ),
+    // For a line of a file, Paseo takes its own viewer.
+    ...item(!NOT_IN_PASEO.test(entry.path), "viewers", "FileText", t("openWith.paseo"), () =>
+      void attempt(async () => openFile(entry, { line: 1 })),
+    ),
+  ];
+
+  /** Paseo's viewers and its terminal, and the apps of this computer. */
+  const openWithItems = (path: string, kind: Entry["kind"], entry?: Entry): MenuItem[] => {
+    if (!root || kind === "broken") return [];
+    const run = (work: () => Promise<unknown> | undefined) => () => void attempt(work);
+    const terminal = (label: string): MenuItem => ({
+      key: "terminal",
+      group: "terminal",
+      icon: "SquareTerminal",
+      label,
+      run: () => void openTerminal(kind === "directory" ? path : parentOf(path)),
+    });
+    const viewers = entry && kind === "file" ? viewerItems(entry) : [];
+    const openWith = (submenu: MenuItem[]): MenuItem => ({
+      key: "open with",
+      group: "open",
+      icon: "AppWindow",
+      label: t("actions.openWith"),
+      run: () => {},
+      submenu,
+    });
+    if (!desktop) {
+      return viewers.length > 0
+        ? [openWith([...viewers, terminal(t("openWith.terminal"))])]
+        : [{ ...terminal(t("actions.openInTerminal")), group: "open" }];
+    }
+
+    const absolutePath = path ? `${root}/${path}` : root;
+    const openIn = (app: string | null, pick = false) =>
+      openInApp({ workspaceId, path, app, pick });
+    const { editors } = desktop;
+    const openEditor = (editor: Editor) =>
+      kind === "directory" ? editor.open(absolutePath) : editor.open(root, absolutePath);
+    const known = new Set(apps?.map(({ name }) => name));
+    const choices: MenuItem[] = [
+      ...(apps ?? []).map((app) => {
+        const editor = editors.find(({ label }) => label === app.name);
+        return {
+          key: app.path,
+          group: app.isDefault ? "default" : "apps",
+          icon: "AppWindow",
+          image: app.icon,
+          label: app.name,
+          note: app.isDefault ? t("openWith.default") : undefined,
+          run: run(() => (editor ? openEditor(editor) : openIn(app.path))),
+        };
+      }),
+      ...editors
+        .filter(({ label }) => !known.has(label))
+        .map((editor) => ({
+          key: `editor ${editor.label}`,
+          group: "apps",
+          icon: "AppWindow",
+          image: editor.icon,
+          label: editor.label,
+          run: run(() => openEditor(editor)),
+        })),
+    ];
+    const loading: MenuItem = {
+      key: "loading",
+      group: "apps",
+      icon: "LoaderCircle",
+      label: t("openWith.loading"),
+      disabled: true,
+      run: () => {},
+    };
+    return [
+      ...item(kind === "file", "open", "ExternalLink", t("actions.openDefault"), run(() => openIn(null))),
+      openWith([
+        ...viewers,
+        // Nothing may move below the pointer when the apps arrive.
+        ...(isLoadingApps ? [loading] : choices),
+        terminal(t("openWith.terminal")),
+        ...item(
+          pickApp || (hasAppDialog && kind === "file"),
+          "other",
+          "Ellipsis",
+          t("openWith.other"),
+          run(async () => {
+            if (!pickApp) return openIn(null, true);
+            const app = await pickApp(t("actions.openWith"));
+            if (app) await openIn(app);
+          }),
+        ),
+      ]),
+    ];
+  };
+
   /** What the tree shows, and what a phone, which has no right click, offers for the project. */
   const viewMenuItems = (): MenuItem[] => {
     const option = (icon: string, label: string, checked: boolean, change: Partial<typeof state>) => ({
@@ -1022,27 +1161,14 @@ export function FilesPanel({ theme, layout, host, workspaceId, tab }: PluginWork
 
   /** For a right click below the entries. It acts on the project folder. */
   const rootMenuItems = (): MenuItem[] => {
-    const { fileManager, editor } = desktop ?? {};
+    const { fileManager } = desktop ?? {};
     return [
       ...item(true, "create", "FilePlus", t("actions.newFile"), () => startCreate("", "file")),
       ...item(true, "create", "FolderPlus", t("actions.newFolder"), () =>
         startCreate("", "directory"),
       ),
       ...item(canPickFiles, "create", "Upload", t("actions.upload"), () => void uploadTo("")),
-      ...item(
-        root && editor,
-        "open",
-        "ExternalLink",
-        t("actions.openIn", { target: editor?.label ?? "" }),
-        () => void attempt(() => editor?.openFolder(root ?? "")),
-      ),
-      ...item(
-        root,
-        "open",
-        "SquareTerminal",
-        t("actions.openInTerminal"),
-        () => void openTerminal(""),
-      ),
+      ...openWithItems("", "directory"),
       ...item(clipboard, "clipboard", "ClipboardPaste", t("actions.paste"), () => paste("")),
       ...undoItem(),
       ...item(
@@ -1083,7 +1209,7 @@ export function FilesPanel({ theme, layout, host, workspaceId, tab }: PluginWork
     const isFile = entry.kind === "file";
     const absolutePath = `${root}/${entry.path}`;
     const folder = isDirectory ? entry.path : parentOf(entry.path);
-    const { fileManager, editor } = desktop ?? {};
+    const { fileManager } = desktop ?? {};
     return [
       ...item(single, "create", "FilePlus", t("actions.newFile"), () =>
         startCreate(folder, "file"),
@@ -1104,20 +1230,7 @@ export function FilesPanel({ theme, layout, host, workspaceId, tab }: PluginWork
         t("actions.collapseFolder"),
         () => setExpanded(state.expanded.filter((path) => !isWithin(path, entry.path))),
       ),
-      ...item(
-        single && isDirectory && root && editor,
-        "open",
-        "ExternalLink",
-        t("actions.openIn", { target: editor?.label ?? "" }),
-        () => void attempt(() => editor?.openFolder(absolutePath)),
-      ),
-      ...item(
-        single && root && entry.kind !== "broken",
-        "open",
-        "SquareTerminal",
-        t("actions.openInTerminal"),
-        () => void openTerminal(folder),
-      ),
+      ...(single ? openWithItems(entry.path, entry.kind, entry) : []),
       ...item(
         single && isFile,
         "open",

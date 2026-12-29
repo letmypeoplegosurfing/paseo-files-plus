@@ -4,7 +4,8 @@
     "newFile": "새 파일",
     "newFolder": "새 폴더",
     "collapseFolder": "폴더 접기",
-    "openIn": "{{target}}에서 열기",
+    "openDefault": "기본 앱으로 열기",
+    "openWith": "다음으로 열기",
     "openToSide": "옆에 열기",
     "copyPath": "경로 복사",
     "copyRelativePath": "상대 경로 복사",
@@ -21,6 +22,14 @@
     "upload": "파일 업로드",
     "findInFolder": "이 폴더에서 내용 찾기",
     "downloadTo": "폴더에 다운로드..."
+  },
+  "openWith": {
+    "assigned": "지정된 뷰어",
+    "paseo": "Paseo 기본 뷰어",
+    "default": "기본",
+    "other": "기타...",
+    "terminal": "Paseo 터미널",
+    "loading": "불러오는 중..."
   },
   "toolbar": {
     "refresh": "파일 새로고침",

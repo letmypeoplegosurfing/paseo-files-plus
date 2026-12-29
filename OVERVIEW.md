@@ -33,10 +33,13 @@ Shared documents often live elsewhere. Symlinks that lead outside the project ar
 | Search | By file name, by path, inside files, inside one folder |
 | Git status | Modified, added, renamed, untracked, conflict, ignored |
 | View | Sort by name, date or type, hidden files, compact folders, file icons |
-| Paths and links | Copy a path, insert it into a chat or terminal, open a folder in a terminal, symlinks |
+| Paths and links | Copy a path, insert it into a chat or terminal, symlinks |
+| Open with | A viewer of Paseo, the default app, another app of your computer, an editor, a terminal |
 
 ## Good to know
 
+- "Open with" shows apps in the desktop app, for files on the same computer. A Mac lists all fitting apps. Elsewhere there are the default app and your editors, and on Windows its own dialog. For remote hosts, only the viewers and the terminal are offered.
+- Paseo does not tell plugins which viewers there are. "Assigned viewer" uses the one set in Paseo for the file type, or Paseo asks. To take another plugin's viewer once, use "Open with" in the menu of the open tab.
 - Dropping from another app moves files if the app and the host are on the same computer, after a question. On a remote host it copies.
 - To drop folders from a remote host where you want them, Files+ is needed on your own computer as well. On Windows and in browsers, folders arrive as a ZIP file.
 - On Windows, deleting is permanent, and the dialog says so first.

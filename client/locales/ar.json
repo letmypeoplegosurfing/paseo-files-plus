@@ -4,7 +4,8 @@
     "newFile": "ملف جديد",
     "newFolder": "مجلد جديد",
     "collapseFolder": "طي المجلد",
-    "openIn": "فتح في {{target}}",
+    "openDefault": "فتح في التطبيق الافتراضي",
+    "openWith": "فتح باستخدام",
     "openToSide": "فتح إلى الجانب",
     "copyPath": "نسخ المسار",
     "copyRelativePath": "نسخ المسار النسبي",
@@ -21,6 +22,14 @@
     "upload": "رفع ملفات",
     "findInFolder": "البحث في هذا المجلد",
     "downloadTo": "تنزيل إلى مجلد..."
+  },
+  "openWith": {
+    "assigned": "العارض المحدد",
+    "paseo": "عارض Paseo",
+    "default": "افتراضي",
+    "other": "تطبيق آخر...",
+    "terminal": "طرفية Paseo",
+    "loading": "جارٍ التحميل..."
   },
   "toolbar": {
     "refresh": "تحديث الملفات",

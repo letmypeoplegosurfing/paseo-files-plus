@@ -4,7 +4,8 @@
     "newFile": "Новый файл",
     "newFolder": "Новая папка",
     "collapseFolder": "Свернуть папку",
-    "openIn": "Открыть в {{target}}",
+    "openDefault": "Открыть в программе по умолчанию",
+    "openWith": "Открыть с помощью",
     "openToSide": "Открыть сбоку",
     "copyPath": "Копировать путь",
     "copyRelativePath": "Копировать относительный путь",
@@ -21,6 +22,14 @@
     "upload": "Загрузить файлы",
     "findInFolder": "Найти в этой папке",
     "downloadTo": "Скачать в папку..."
+  },
+  "openWith": {
+    "assigned": "Назначенный просмотр",
+    "paseo": "Просмотр Paseo",
+    "default": "по умолчанию",
+    "other": "Другая...",
+    "terminal": "Терминал Paseo",
+    "loading": "Загрузка..."
   },
   "toolbar": {
     "refresh": "Обновить файлы",

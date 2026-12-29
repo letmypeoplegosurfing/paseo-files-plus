@@ -4,7 +4,8 @@
     "newFile": "Nuevo archivo",
     "newFolder": "Nueva carpeta",
     "collapseFolder": "Contraer carpeta",
-    "openIn": "Abrir en {{target}}",
+    "openDefault": "Abrir con la app predeterminada",
+    "openWith": "Abrir con",
     "openToSide": "Abrir al lado",
     "copyPath": "Copiar ruta",
     "copyRelativePath": "Copiar ruta relativa",
@@ -21,6 +22,14 @@
     "upload": "Subir archivos",
     "findInFolder": "Buscar en esta carpeta",
     "downloadTo": "Descargar en una carpeta..."
+  },
+  "openWith": {
+    "assigned": "Visor asignado",
+    "paseo": "Visor propio de Paseo",
+    "default": "predeterminada",
+    "other": "Otra...",
+    "terminal": "Terminal de Paseo",
+    "loading": "Cargando..."
   },
   "toolbar": {
     "refresh": "Actualizar archivos",

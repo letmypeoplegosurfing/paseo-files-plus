@@ -4,7 +4,8 @@
     "newFile": "New file",
     "newFolder": "New folder",
     "collapseFolder": "Collapse folder",
-    "openIn": "Open in {{target}}",
+    "openDefault": "Open in default app",
+    "openWith": "Open with",
     "openToSide": "Open to the side",
     "copyPath": "Copy path",
     "copyRelativePath": "Copy relative path",
@@ -21,6 +22,14 @@
     "upload": "Upload files",
     "findInFolder": "Find in this folder",
     "downloadTo": "Download to folder..."
+  },
+  "openWith": {
+    "assigned": "Assigned viewer",
+    "paseo": "Paseo's own viewer",
+    "default": "default",
+    "other": "Other...",
+    "terminal": "Paseo terminal",
+    "loading": "Loading..."
   },
   "toolbar": {
     "refresh": "Refresh files",
