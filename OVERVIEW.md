@@ -1,4 +1,4 @@
-Drag files in, drag them out, and take it back if it was a mistake. Files+ is a file tree for the Explorer that also opens what lives outside your project.
+Drag files in, drag them out, and take it back if it was a mistake. Files+ is a file explorer and file manager for the Explorer sidebar. Its file tree also opens what lives outside your project.
 
 ## Drag files anywhere
 
@@ -23,6 +23,17 @@ Shared documents often live elsewhere. Symlinks that lead outside the project ar
 ## Use the keys you know
 
 **⌘C** and **⌘V** copy, **⌘⌥V** moves, **F2** renames. On a Mac, copying and pasting works between the tree and the Finder, too.
+
+## Everything in the tree
+
+| | |
+| --- | --- |
+| Files and folders | Create, rename, copy, move, delete, undo, select several |
+| Transfer | Drag and drop, upload, download, copy and paste with the Finder |
+| Search | By file name, by path, inside files, inside one folder |
+| Git status | Modified, added, renamed, untracked, conflict, ignored |
+| View | Sort by name, date or type, hidden files, compact folders, file icons |
+| Paths and links | Copy a path, insert it into a chat or terminal, open a folder in a terminal, symlinks |
 
 ## Good to know
 

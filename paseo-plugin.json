@@ -1,13 +1,13 @@
 {
   "id": "paseo-files-plus",
   "name": "Files+",
-  "description": "Drag files in and out, undo mistakes, and open folders outside the project, all from one file tree.",
+  "description": "File explorer (file tree) and file manager: drag and drop files and folders in and out, undo, copy, move and rename, search file names and contents, see Git status and file icons, and open symlinks to folders outside the project.",
   "icon": "assets/icon.png",
   "media": ["assets/files-plus.png", "assets/drop.png", "assets/find.png"],
   "translations": {
     "ko": {
       "name": "Files+",
-      "description": "끌어서 넣고 꺼내고, 실수는 되돌리고, 프로젝트 밖 폴더까지 여는 파일 트리입니다."
+      "description": "파일과 폴더를 끌어다 놓아(드래그 앤 드롭) 넣고 꺼내고, 실수는 되돌리고(실행 취소), 이름과 내용으로 검색하고, Git 상태를 보고, 프로젝트 밖 폴더(symlink, 심볼릭 링크)까지 여는 파일 탐색기(파일 트리)이자 파일 관리자입니다."
     }
   },
   "requirements": {
